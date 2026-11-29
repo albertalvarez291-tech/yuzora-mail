@@ -97,11 +97,6 @@ page = f'''<!doctype html>
 </header>
 <main>
   <div class="doc-head">
-    <svg class="hills" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path class="h1" d="M0 230C160 150 300 170 430 120C560 70 660 150 780 140C930 125 1010 60 1160 90C1290 115 1370 150 1440 140L1440 360L0 360Z"/>
-      <path class="h2" d="M0 280C140 230 260 250 400 205C540 160 640 230 790 215C950 200 1060 150 1200 185C1320 212 1400 230 1440 220L1440 360L0 360Z"/>
-      <path class="h3" d="M0 320C200 290 330 300 520 270C700 242 820 300 1000 285C1180 270 1300 250 1440 268L1440 360L0 360Z"/>
-    </svg>
     <h1>Política de privacidad de Yuzora Mail</h1>
     <p class="meta">{html.escape(meta)}</p>
   </div>

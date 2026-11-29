@@ -491,3 +491,71 @@ a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1.
 .doc-top, .doc-head, .doc-body, .doc-foot { padding-inline: max(var(--m), (100% - 1140px) / 2); }
 .doc-body { justify-content: space-between; }
 @media (min-width: 601px) { .doc-head h1 { font-size: var(--t2); line-height: 0.98; } }
+
+/* ══ Sobria (29-nov-2026): un solo fondo neutro, tarjetas con borde fino, el color de marca solo en botones y detalles ══ */
+:root { --bg: #FFFFFF; --surface: #F4F6F6; --line: #E1E6E7; --ink: var(--azul); --ink-2: #4A5F66; --ui: #FFFFFF; --ui-soft: #E8EEEE; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0B1215; --surface: #121B1F; --line: #223035; --ink: #E4EFEF; --ink-2: #9FB2B7; --ui: #0B1215; --ui-soft: #1A262B; } }
+:root[data-theme="dark"] { --bg: #0B1215; --surface: #121B1F; --line: #223035; --ink: #E4EFEF; --ink-2: #9FB2B7; --ui: #0B1215; --ui-soft: #1A262B; }
+body { background: var(--bg); color: var(--ink); }
+
+.js .bar { background: var(--bg); color: var(--ink); border-bottom: 1px solid var(--line); }
+.bar .btn { background: var(--accent); color: var(--accent-ink); }
+
+.hero { display: block; height: auto; min-height: 0; padding: 0; background: var(--bg); }
+.sky { background: none; color: var(--ink); border-radius: 0; padding-top: clamp(96px, 12vh, 140px); }
+.hero-shot { margin-bottom: clamp(64px, 8vw, 112px); }
+.hero-shot img { border: 1px solid var(--line); border-radius: var(--r); }
+
+.ch, .ch-intro, .ch-search, .ch-board, .ch-list, .ch-privacy, .ch-gallery, .ch-faq, .ch-cta { background: var(--bg); color: var(--ink); border-top: 1px solid var(--line); }
+.ch-board { padding: var(--gap-sec) var(--m); }
+.name-note, .ch-intro .statement { color: var(--ink); }
+.name-note p:last-child, .sub, .note, .lead { color: var(--ink-2); }
+
+.results li { border: 1px solid var(--line); }
+.board .tile { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.board .t-head { background: none; border: 0; padding-left: 0; }
+.rows p { background: var(--ui); color: var(--ui-ink); border: 1px solid var(--line); }
+
+.tablist button { background: var(--surface); color: var(--ink); border: 1px solid var(--line); min-height: 56px; }
+.tablist button:hover { background: var(--ui-soft); }
+.tablist button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.tablist button:focus-visible, .panel:focus-visible { outline-color: currentColor; }
+.bands li, .bands li:nth-child(even) { background: none; border-bottom: 1px solid var(--line); border-radius: 0; padding-inline: 0; }
+.bands li span { color: var(--ink-2); }
+
+.ch-privacy { padding: var(--gap-sec) var(--m); }
+.inset { background: var(--surface); color: var(--ink); border: 1px solid var(--line); padding-bottom: clamp(32px, 4.5vw, 64px); }
+.p-right p { color: var(--ink-2); }
+.p-shot { border-radius: var(--r); margin-bottom: 0; border: 1px solid var(--line); }
+.ch-privacy .btn, .ch-cta .btn { background: var(--accent); color: var(--accent-ink); }
+.ch-privacy .btn:hover, .ch-cta .btn:hover { background: var(--accent-hover); }
+
+.gallery .g { border: 1px solid var(--line); }
+.gallery .g .strip { background: var(--surface); color: var(--ink); min-height: 0; }
+
+.faq-head { background: none; color: var(--ink); padding: var(--gap-sec) 0 24px; }
+.faq-head h2 { font-size: var(--t2); }
+.faq .qa { background: none; border-top: 1px solid var(--line); padding-block: 40px; }
+.faq .qa dd { color: var(--ink-2); }
+.ch-faq { padding-bottom: var(--gap-sec); }
+
+.foot { background: var(--bg); color: var(--ink); border-top: 1px solid var(--line); padding: 48px var(--m); gap: 24px; }
+.foot .ftile { background: none; padding: 0; min-height: 0; justify-content: flex-start; }
+.f-about { grid-column: 1 / 7; }
+.f-about p:first-child { font-size: var(--t4); }
+.f-nav { grid-column: 7 / 10; }
+.f-mail { grid-column: 10 / 13; }
+.small { color: var(--ink-2); }
+
+.doc-top, .doc-head { background: var(--bg); color: var(--ink); border-bottom: 1px solid var(--line); }
+.doc-head { padding-bottom: clamp(48px, 6vw, 88px); }
+.doc { background: var(--bg); }
+.doc-foot { background: var(--bg); color: var(--ink); border-top: 1px solid var(--line); }
+.doc-foot a { color: var(--ink); }
+.e404 .sky { background: var(--bg); }
+
+@media (max-width: 760px) {
+  .p-shot { margin: 0; }
+  .foot { grid-template-columns: 1fr; }
+  .f-about, .f-nav, .f-mail { grid-column: 1 / -1; }
+}

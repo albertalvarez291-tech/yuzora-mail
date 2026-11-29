@@ -1,5 +1,5 @@
-// Yuzora Mail · web. Sin dependencias ni peticiones: entradas al hacer scroll, barra que toma el color de cada capítulo,
-// el sol que se pone, la búsqueda de ejemplo y las pestañas. Sin este archivo la página se lee entera igual.
+// Yuzora Mail · web. Sin dependencias ni peticiones: entradas al hacer scroll, barra fija,
+// la búsqueda de ejemplo y las pestañas. Sin este archivo la página se lee entera igual.
 (() => {
   const root = document.documentElement;
   root.classList.add('js');
@@ -10,28 +10,11 @@
   const rise = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rise.unobserve(e.target); } }), { rootMargin: '0px 0px 5% 0px' });
   document.querySelectorAll('[data-rise]').forEach(el => rise.observe(el));
 
-  // Barra fija: aparece al dejar la portada y toma el fondo y la tinta del capítulo que tiene debajo.
+  // Barra fija: aparece al dejar la portada.
   const bar = document.getElementById('barra');
   const hero = document.getElementById('inicio');
   if (bar && hero) {
     new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting), { threshold: 0.08 }).observe(hero);
-    const paint = sec => {
-      const cs = getComputedStyle(sec.matches('.ch-board') ? sec.querySelector('.t-head') : sec.matches('.ch-faq') ? sec.querySelector('.qa') : sec);
-      bar.style.setProperty('--hb', cs.backgroundColor);
-      bar.style.setProperty('--hi', cs.color);
-    };
-    const watch = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && paint(e.target)), { rootMargin: '-64px 0px -92% 0px' });
-    document.querySelectorAll('main > section.ch').forEach(s => watch.observe(s));
-  }
-
-  // El sol de la portada baja detrás de las montañas al hacer scroll.
-  const sun = document.querySelector('.hero .sun');
-  if (sun && !calm) {
-    let ticking = false;
-    addEventListener('scroll', () => {
-      if (ticking) return; ticking = true;
-      requestAnimationFrame(() => { const y = Math.min(scrollY, innerHeight); sun.style.transform = `translateY(${y * 0.45}px)`; ticking = false; });
-    }, { passive: true });
   }
 
   // Búsqueda de ejemplo: filtra mensajes ficticios por remitente, asunto o extracto, como el buscador de Yuzora.
@@ -49,8 +32,8 @@
       ['LO', 'Lecturas de otoño', 'Cinco libros para noviembre', 'Este mes, cinco recomendaciones para tardes largas', 'sáb', ''],
       ['PN', 'Pablo Navarro', 'Apuntes de la charla sobre Rust', 'Como te prometí, aquí van mis apuntes de la charla', '18 oct', ''],
       ['PE', 'Premios Express', 'Tu reserva gratis te espera', 'Pulsa aquí para reclamar tu premio antes del viernes', '12 oct', 'En Spam'],
-      ['HM', 'Hotel Mirador', 'Factura de tu reserva de agosto', 'Adjuntamos la factura de tu estancia del 2 al 5 de agosto', '2 ago', 'En la Papelera'],
-      ['LR', 'Lucía Romero', 'Fotos del verano', 'Te mando las fotos que faltaban del viaje', '28 jul', 'En la Papelera'],
+      ['HM', 'Hotel Mirador', 'Factura de tu reserva de julio', 'Adjuntamos la factura de tu estancia del 3 al 6 de julio', '3 jul', 'En la Papelera'],
+      ['LR', 'Lucía Romero', 'Fotos del verano', 'Te mando las fotos que faltaban del viaje', '30 jun', 'En la Papelera'],
     ];
     const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
     const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
