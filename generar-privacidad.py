@@ -4,7 +4,7 @@
 import html, re, pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent
-CANDIDATES = [HERE.parent / app / 'docs' / 'legal' / 'POLITICA-PRIVACIDAD-PUBLICAR.txt' for app in ('Yuzora',)]
+CANDIDATES = [HERE.parent / app / 'docs' / 'legal' / 'POLITICA-PRIVACIDAD-PUBLICAR.txt' for app in ('Yuzora Mail',)]
 SRC = next((p for p in CANDIDATES if p.exists()), None)
 if SRC is None:
     raise SystemExit('No encuentro el texto oficial en: ' + ' ni '.join(str(p) for p in CANDIDATES))
