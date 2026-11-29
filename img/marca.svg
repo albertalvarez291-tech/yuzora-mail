@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="62 74 435 339">
+<defs>
+ <linearGradient id="flap" x1="0" y1="0" x2=".75" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#A4FFF0"/><stop offset=".43" stop-color="#35D8CA"/><stop offset="1" stop-color="#83EEE5"/></linearGradient>
+ <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#19C5BC"/><stop offset=".55" stop-color="#079E9C"/><stop offset="1" stop-color="#00BFB2"/></linearGradient>
+ <linearGradient id="fold" x1="0" y1="0" x2="1" y2=".75"><stop stop-color="#057C7C"/><stop offset="1" stop-color="#0CC9BE"/></linearGradient>
+ <linearGradient id="petal1" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#FFE0EA"/><stop offset=".55" stop-color="#F7A1C1"/><stop offset="1" stop-color="#F17DAB"/></linearGradient>
+ <linearGradient id="petal2" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#FFD6E5"/><stop offset="1" stop-color="#F07BAA"/></linearGradient>
+ <clipPath id="envClip"><rect x="66" y="173" width="325" height="236" rx="53"/></clipPath>
+</defs>
+<!-- Transparent background; all geometry editable -->
+<g clip-path="url(#envClip)">
+ <rect x="66" y="173" width="325" height="236" fill="url(#body)"/>
+ <path d="M66 221 L227 350 Q237 359 248 351 L391 220 L391 409 L66 409Z" fill="#069A96"/>
+ <path d="M66 410 L230 303 L391 410Z" fill="url(#fold)"/>
+ <path d="M66 211 L213 315 Q230 330 245 317 L391 211 L391 229 L246 340 Q230 352 215 340 L66 231Z" fill="#064D56"/>
+ <path d="M66 212 Q66 173 120 173 L337 173 Q391 173 391 212 L248 315 Q230 330 213 315Z" fill="url(#flap)"/>
+ <path d="M67 211 Q69 175 121 175 L337 175" fill="none" stroke="#C8FFF5" stroke-opacity=".65" stroke-width="5"/>
+</g>
+<!-- Two independent sakura petals -->
+<path d="M393 192 C376 153 397 104 454 78 C468 138 439 172 393 192Z" fill="url(#petal1)"/>
+<path d="M410 216 C434 183 469 181 493 193 C475 230 442 238 410 216Z" fill="url(#petal2)"/>
+</svg>

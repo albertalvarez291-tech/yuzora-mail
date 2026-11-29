@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yuzora Mail · programa de correo para Windows y Gmail</title>
+<meta name="description" content="Yuzora Mail es un programa de correo gratuito para Windows que trabaja directamente con tu cuenta de Gmail: sin servidores intermedios, sin rastreadores y con la copia de tu correo cifrada en tu equipo.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#A7D8DB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B2D3B" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Yuzora Mail">
+<meta property="og:title" content="Yuzora Mail · programa de correo para Windows y Gmail">
+<meta property="og:description" content="Gratis en Microsoft Store. Habla solo con Google, guarda tu correo cifrado en tu equipo y no lleva analítica, publicidad ni rastreadores.">
+<meta property="og:image" content="https://albertalvarez291-tech.github.io/yuzora-mail/img/og-yuzora-mail.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La ventana de Yuzora Mail con la lista de Recibidos y un mensaje abierto, sobre un cielo turquesa claro.">
+<meta property="og:url" content="https://albertalvarez291-tech.github.io/yuzora-mail/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="estilo.css">
+<script src="web.js" defer></script>
+</head>
+<body class="home">
+<svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="yz-word" viewBox="-3 -3 278 46"><defs><clipPath id="W1c0"><rect x="-3.6" y="0" width="41.2" height="40"/></clipPath><clipPath id="W1c1"><rect x="-4.8" y="-1.2" width="40.6" height="42.4"/></clipPath><clipPath id="W1c2"><rect x="-3.6" y="0" width="37.2" height="40"/></clipPath><clipPath id="W1c3"><rect x="-4.8" y="-1.2" width="49.6" height="42.4"/></clipPath><clipPath id="W1c4"><rect x="-3.6" y="0" width="38.2" height="40"/></clipPath><clipPath id="W1c5"><rect x="-3.6" y="0" width="43.2" height="40"/></clipPath></defs><g clip-path="url(#W1c0)"><path d="M-2 -4L17 21L36 -4M17 21V44" fill="none" stroke="currentColor" stroke-width="3.6"/></g><g transform="translate(46 0)" clip-path="url(#W1c1)"><path d="M2 -4V24.5A13.5 13.5 0 0 0 29 24.5V-4" fill="none" stroke="currentColor" stroke-width="3.6"/></g><g transform="translate(92 0)" clip-path="url(#W1c2)"><path d="M-4 2H30L0 38H34" fill="none" stroke="currentColor" stroke-width="3.6"/></g><g transform="translate(137 0)" clip-path="url(#W1c3)"><path d="M38.6 20A18.6 18.6 0 1 1 1.4 20A18.6 18.6 0 1 1 38.6 20" fill="none" stroke="currentColor" stroke-width="3.6"/></g><g transform="translate(192 0)" clip-path="url(#W1c4)"><path d="M2 44V2H17A10 10 0 0 1 17 22H2M15 22L31 44" fill="none" stroke="currentColor" stroke-width="3.6"/></g><g transform="translate(236 0)" clip-path="url(#W1c5)"><path d="M-1 44L18 2L37 44M7.5 29H28.5" fill="none" stroke="currentColor" stroke-width="3.6"/></g></symbol>
+</svg>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="bar" id="barra">
+  <nav aria-label="Secciones">
+    <a href="#funciones">Funciones</a>
+    <a href="#privacidad">Privacidad</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+  <a class="btn btn-sm" href="https://apps.microsoft.com/detail/9P05PDFFF6HR">Descargar</a>
+</header>
+
+<main id="contenido">
+<section class="hero" id="inicio" aria-labelledby="t-inicio">
+  <div class="sky">
+    <div class="sun" aria-hidden="true"></div>
+    <svg class="hills" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path class="h1" d="M0 230C160 150 300 170 430 120C560 70 660 150 780 140C930 125 1010 60 1160 90C1290 115 1370 150 1440 140L1440 360L0 360Z"/>
+      <path class="h2" d="M0 280C140 230 260 250 400 205C540 160 640 230 790 215C950 200 1060 150 1200 185C1320 212 1400 230 1440 220L1440 360L0 360Z"/>
+      <path class="h3" d="M0 320C200 290 330 300 520 270C700 242 820 300 1000 285C1180 270 1300 250 1440 268L1440 360L0 360Z"/>
+    </svg>
+    <div class="hero-copy">
+      <h1 id="t-inicio" data-rise>Yuzora Mail</h1>
+      <p class="lead" data-rise>Un programa de correo para Windows que trabaja directamente con tu cuenta de Gmail. Gratis, sin servidores intermedios y con la copia de tu correo cifrada en tu equipo.</p>
+      <a class="btn" href="https://apps.microsoft.com/detail/9P05PDFFF6HR" data-rise>Descargar en Microsoft Store</a>
+    </div>
+    <picture class="hero-shot" data-rise>
+      <source media="(prefers-color-scheme: dark)" srcset="img/lector-oscuro-1600.webp 1600w, img/lector-oscuro-960.webp 960w" sizes="(min-width: 900px) 70vw, 94vw">
+      <img src="img/conversaciones-claro-1600.webp" srcset="img/conversaciones-claro-1600.webp 1600w, img/conversaciones-claro-960.webp 960w" sizes="(min-width: 900px) 70vw, 94vw" width="1600" height="900" fetchpriority="high"
+        alt="La ventana de Yuzora Mail: a la izquierda, la lista de Recibidos agrupada por días con remitente, asunto y extracto; a la derecha, un mensaje abierto con su barra de acciones (datos de ejemplo).">
+    </picture>
+  </div>
+  <nav class="swatches" aria-label="Capítulos de la página">
+    <a href="#que-es" class="sw sw1">Qué es</a>
+    <a href="#buscar" class="sw sw2">Buscar en Gmail</a>
+    <a href="#todo" class="sw sw3">Funciones</a>
+    <a href="#privacidad" class="sw sw4">Privacidad</a>
+    <a href="#preguntas" class="sw sw5">Preguntas</a>
+  </nav>
+</section>
+
+<section class="ch ch-intro" id="que-es" aria-labelledby="t-que-es">
+  <div class="wrap intro">
+    <h2 id="t-que-es" data-rise>Tu Gmail, hecho programa de Windows</h2>
+    <p class="statement" data-rise>Recibidos, Principal, conversaciones y etiquetas en una ventana propia, con avisos de Windows y «Deshacer» al archivar, borrar o mover.</p>
+    <p class="plain" data-rise>Es gratis, funciona solo en Windows y solo con cuentas de Gmail.</p>
+    <aside class="name-note" data-rise>
+      <p lang="ja" class="kanji" aria-hidden="true">夕空</p>
+      <p>Yuzora viene de <span lang="ja">夕空</span> (yūzora), el cielo del atardecer. De ahí el cielo y las montañas de la ventana.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="ch ch-search" id="buscar" aria-labelledby="t-buscar">
+  <div class="wrap">
+    <h2 id="t-buscar" data-rise>Busca en todo tu Gmail</h2>
+    <p class="sub" data-rise>No solo en lo que tienes en el equipo: también en Spam y en la Papelera, y cada resultado dice dónde está.</p>
+    <div class="search" data-ui data-rise>
+      <label for="q" class="vh">Buscar en los mensajes de ejemplo</label>
+      <input id="q" class="q" type="search" value="reserva" autocomplete="off" spellcheck="false">
+      <ul class="results" id="resultados" aria-live="polite">
+        <li><span class="av">BD</span><span class="r-main"><b>Biblioteca del Barrio</b><span>Tu reserva ya está disponible</span></span><span class="r-date">08:15</span></li>
+        <li><span class="av">MV</span><span class="r-main"><b>Marcos Vidal</b><span>Re: Cena del jueves</span></span><span class="r-date">07:02</span></li>
+        <li><span class="av">BV</span><span class="r-main"><b>Brisa Viajes</b><span>Confirmación de tu reserva · Lisboa, 14–17 nov</span></span><span class="r-date">Ayer</span></li>
+        <li><span class="av">PE</span><span class="r-main"><b>Premios Express</b><span>Tu reserva gratis te espera</span></span><span class="r-date"><span class="place">En Spam</span>12 oct</span></li>
+        <li><span class="av">HM</span><span class="r-main"><b>Hotel Mirador</b><span>Factura de tu reserva de julio</span></span><span class="r-date"><span class="place">En la Papelera</span>3 jul</span></li>
+      </ul>
+      <div class="tries" role="group" aria-label="Otras búsquedas de ejemplo">
+        <button type="button" data-q="jueves">jueves</button>
+        <button type="button" data-q="factura">factura</button>
+        <button type="button" data-q="fotos">fotos</button>
+      </div>
+      <p class="note">Mensajes de ejemplo. En Yuzora, lo que escribes en el buscador se envía solo a Google, y Yuzora no lo guarda.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ch ch-board" id="funciones" aria-labelledby="t-funciones">
+  <div class="board">
+    <div class="tile t-head"><h2 id="t-funciones" data-rise>Archivar, posponer, programar</h2></div>
+
+    <figure class="tile t-undo" data-rise>
+      <div class="ui" data-ui aria-hidden="true"><div class="toast"><span>Archivado</span><b>Deshacer</b><i class="tick"></i></div></div>
+      <figcaption><b>Deshacer</b>Archivar, Papelera y Spam esperan diez segundos antes de llegar a Gmail.</figcaption>
+    </figure>
+
+    <figure class="tile t-toast" data-rise>
+      <div class="ui" data-ui aria-hidden="true"><div class="notif"><p class="n-app">Yuzora Mail</p><p class="n-from">Lucía Romero</p><p class="n-sub">Fotos del sábado en la sierra</p><div class="n-btns"><span>Archivar</span><span>Marcar como leído</span></div></div></div>
+      <figcaption><b>Avisos con botones</b>Archiva o marca como leído sin abrir la ventana.</figcaption>
+    </figure>
+
+    <figure class="tile t-snooze" data-rise>
+      <div class="ui" data-ui aria-hidden="true"><div class="chip"><span class="clock"></span>Vuelve el lunes, 9:00</div></div>
+      <figcaption><b>Posponer</b>El correo se aparta y vuelve a Recibidos, sin leer, a la hora que elijas.</figcaption>
+    </figure>
+
+    <figure class="tile t-bulk" data-rise>
+      <div class="ui" data-ui aria-hidden="true">
+        <div class="bulkbar"><b>3 elegidos</b><span>Archivar</span><span>Destacar</span><span>Papelera</span></div>
+        <div class="rows"><p><i class="ck on"></i>Biblioteca del Barrio</p><p><i class="ck on"></i>Marcos Vidal</p><p><i class="ck"></i>Brisa Viajes</p></div>
+      </div>
+      <figcaption><b>Varios a la vez</b>Elige hasta 50 mensajes y archívalos, destácalos o mándalos a la Papelera de una vez.</figcaption>
+    </figure>
+
+    <figure class="tile t-schedule" data-rise>
+      <div class="ui" data-ui aria-hidden="true"><div class="send"><span class="send-btn">Enviar</span><span class="when">viernes, 8:30</span></div></div>
+      <figcaption><b>Programar el envío</b>Escribe ahora y elige cuándo sale, hasta un año después.</figcaption>
+    </figure>
+
+    <figure class="tile t-unsub" data-rise>
+      <div class="ui" data-ui aria-hidden="true"><p class="menu-item">Darse de baja de este boletín…</p></div>
+      <figcaption><b>Darse de baja</b>Te enseña adónde lleva y solo lo abre si confirmas.</figcaption>
+    </figure>
+
+    <figure class="tile t-start" data-rise>
+      <div class="ui" data-ui aria-hidden="true"><span class="toggle"><i></i></span></div>
+      <figcaption><b>Abrir al iniciar Windows</b>Arranca en la bandeja y te avisa del correo nuevo.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="ch ch-list" id="todo" aria-labelledby="t-todo">
+  <div class="wrap">
+    <div class="list-head">
+      <h2 id="t-todo" data-rise>Todas las funciones</h2>
+    </div>
+    <div class="tabs" data-tabs>
+      <div class="tablist" role="tablist" aria-label="Funciones por tarea" hidden>
+        <button role="tab" type="button" id="tab-leer" aria-controls="p-leer" aria-selected="true">Leer</button>
+        <button role="tab" type="button" id="tab-ordenar" aria-controls="p-ordenar" aria-selected="false" tabindex="-1">Ordenar</button>
+        <button role="tab" type="button" id="tab-escribir" aria-controls="p-escribir" aria-selected="false" tabindex="-1">Escribir</button>
+        <button role="tab" type="button" id="tab-windows" aria-controls="p-windows" aria-selected="false" tabindex="-1">Windows</button>
+      </div>
+      <div class="panels">
+        <div class="panel" id="p-leer" role="tabpanel" aria-labelledby="tab-leer">
+          <h3>Leer</h3>
+          <ul class="bands">
+            <li><b>Recibidos y Principal</b><span>Y Destacados, Enviados, Borradores, Archivados, Spam y Papelera a un clic.</span></li>
+            <li><b>Conversaciones</b><span>Los mensajes de un mismo hilo, juntos; o uno a uno, si lo prefieres.</span></li>
+            <li><b>Tus etiquetas de Gmail</b><span>En la barra lateral: ábrelas y pon o quita una a cada mensaje.</span></li>
+            <li><b>Buscar en todo Gmail</b><span>Spam y Papelera incluidos, no solo la copia del equipo.</span></li>
+            <li><b>Imprimir</b><span>Los mensajes y sus adjuntos, desde la barra de acciones.</span></li>
+          </ul>
+        </div>
+        <div class="panel" id="p-ordenar" role="tabpanel" aria-labelledby="tab-ordenar">
+          <h3>Ordenar</h3>
+          <ul class="bands">
+            <li><b>Archivar, destacar, Papelera y Spam</b><span>Con un botón, el menú o una tecla, y con «Deshacer».</span></li>
+            <li><b>Varios a la vez</b><span>Hasta 50 mensajes elegidos; «Deshacer» los devuelve todos.</span></li>
+            <li><b>Posponer</b><span>Vuelve a Recibidos sin leer a la hora o el día que elijas.</span></li>
+            <li><b>Darse de baja de un boletín</b><span>Yuzora no se da de baja por su cuenta: te lo deja preparado.</span></li>
+            <li><b>Nada se borra para siempre</b><span>«Eliminar» siempre es mandar a la Papelera de Gmail.</span></li>
+          </ul>
+        </div>
+        <div class="panel" id="p-escribir" role="tabpanel" aria-labelledby="tab-escribir">
+          <h3>Escribir</h3>
+          <ul class="bands">
+            <li><b>Redactor con formato</b><span>Y la firma que escribas en Ajustes, en cada mensaje tuyo.</span></li>
+            <li><b>Adjuntos arrastrando o pegando</b><span>O desde el diálogo de Windows: hasta 10 archivos y 5 MiB.</span></li>
+            <li><b>Programar el envío</b><span>Hasta un año después, y puedes cancelarlo antes.</span></li>
+            <li><b>Deshacer el envío</b><span>Cada envío espera diez segundos antes de salir.</span></li>
+            <li><b>Agenda de contactos local</b><span>Sugiere a quién escribes; vive solo en tu equipo, sin Google Contactos.</span></li>
+          </ul>
+        </div>
+        <div class="panel" id="p-windows" role="tabpanel" aria-labelledby="tab-windows">
+          <h3>Windows</h3>
+          <ul class="bands">
+            <li><b>Avisos con botones</b><span>Archivar y Marcar como leído desde el aviso; al pulsarlo se abre ese correo.</span></li>
+            <li><b>Programa de correo predeterminado</b><span>Los enlaces «mailto:» abren un mensaje preparado en Yuzora.</span></li>
+            <li><b>Abrir al iniciar Windows</b><span>Arranca en la bandeja; se activa y se apaga en Ajustes.</span></li>
+            <li><b>Claro, oscuro o el de Windows</b><span>Con transparencia, tamaño de texto y color de acento a tu gusto.</span></li>
+            <li><b>Español e inglés</b><span>La interfaz completa, en los dos idiomas.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ch ch-privacy" id="privacidad" aria-labelledby="t-privacidad">
+  <div class="inset">
+    <div class="p-left">
+      <h2 id="t-privacidad" data-rise>Sin servidores ni rastreadores</h2>
+      <img class="p-shot" src="img/contactos-recorte-640.webp" width="640" height="640" loading="lazy" data-rise
+        alt="Detalle de la pantalla Contactos de Yuzora en tema oscuro, con la indicación «Solo en este equipo» junto al título y la lista de contactos (datos de ejemplo).">
+    </div>
+    <div class="p-right">
+      <div data-rise><h3>Habla solo con Google</h3><p>Yuzora no tiene servidores ni cuentas propias: se conecta directamente a Gmail con el permiso que das en la página de Google. El desarrollador no recibe tu correo ni tus datos.</p></div>
+      <div data-rise><h3>Una copia cifrada en tu equipo</h3><p>El contenido de tus mensajes, los borradores y la agenda se guarda cifrado en tu equipo; el permiso de acceso y la clave, en el Administrador de credenciales de Windows.</p></div>
+      <div data-rise><h3>Sin analítica ni publicidad</h3><p>Ni rastreadores. Las imágenes remotas se bloquean hasta que pulsas «Mostrar imágenes», y el correo se muestra en un visor aislado, sin scripts.</p></div>
+      <div data-rise><h3>Lo borras cuando quieras</h3><p>«Desconectar» retira el acceso en Google y borra la copia local; «Restablecer datos locales» borra también la clave. Tu correo sigue en Gmail.</p></div>
+      <a class="btn" href="privacidad.html" data-rise>Leer la política de privacidad</a>
+    </div>
+  </div>
+</section>
+
+<section class="ch ch-gallery" id="apariencia" aria-labelledby="t-apariencia">
+  <div class="wrap">
+    <div class="g-head">
+      <h2 id="t-apariencia" data-rise>Apariencia</h2>
+      <p class="sub" data-rise>Tema claro, oscuro o el de Windows; ocho colores de acento; tres niveles de transparencia y de tamaño de texto; en español o en inglés.</p>
+    </div>
+    <ul class="gallery">
+      <li class="g g1" data-rise><img src="img/conversaciones-claro-960.webp" srcset="img/conversaciones-claro-960.webp 960w, img/conversaciones-claro-1600.webp 1600w" sizes="(min-width: 900px) 31vw, (min-width: 600px) 46vw, 92vw" width="960" height="540" loading="lazy" alt="Lista de Recibidos agrupada en conversaciones, con un hilo de tres mensajes abierto, en tema claro (datos de ejemplo)."><p class="strip"><b>Conversaciones</b><span>Tema claro</span><span>Español</span></p></li>
+      <li class="g g2" data-rise><img src="img/lector-oscuro-960.webp" srcset="img/lector-oscuro-960.webp 960w, img/lector-oscuro-1600.webp 1600w" sizes="(min-width: 900px) 31vw, (min-width: 600px) 46vw, 92vw" width="960" height="540" loading="lazy" alt="Un mensaje abierto en el lector, con la lista de Recibidos al lado, en tema oscuro (datos de ejemplo)."><p class="strip"><b>Lector</b><span>Tema oscuro</span><span>Español</span></p></li>
+      <li class="g g3" data-rise><img src="img/redactar-claro-960.webp" srcset="img/redactar-claro-960.webp 960w, img/redactar-claro-1600.webp 1600w" sizes="(min-width: 900px) 31vw, (min-width: 600px) 46vw, 92vw" width="960" height="540" loading="lazy" alt="El redactor de un mensaje nuevo, con tres contactos de la agenda sugeridos al escribir «an» en el campo Para, en tema claro (datos de ejemplo)."><p class="strip"><b>Redactar</b><span>Sugerencias de la agenda</span><span>Tema claro</span></p></li>
+      <li class="g g4" data-rise><img src="img/seleccion-oscuro-960.webp" srcset="img/seleccion-oscuro-960.webp 960w, img/seleccion-oscuro-1600.webp 1600w" sizes="(min-width: 900px) 31vw, (min-width: 600px) 46vw, 92vw" width="960" height="540" loading="lazy" alt="Tres mensajes elegidos en la lista y la barra de acciones en bloque, en tema oscuro (datos de ejemplo)."><p class="strip"><b>Varios a la vez</b><span>3 elegidos</span><span>Tema oscuro</span></p></li>
+      <li class="g g5" data-rise><img src="img/apariencia-oscuro-960.webp" srcset="img/apariencia-oscuro-960.webp 960w, img/apariencia-oscuro-1600.webp 1600w" sizes="(min-width: 900px) 31vw, (min-width: 600px) 46vw, 92vw" width="960" height="540" loading="lazy" alt="Ajustes, Apariencia: tema, color de acento, tamaño del texto, forma de la lista, transparencia y movimiento, en tema oscuro."><p class="strip"><b>Apariencia</b><span>Ocho acentos</span><span>Tema oscuro</span></p></li>
+      <li class="g g6" data-rise><img src="img/lector-ingles-claro-960.webp" srcset="img/lector-ingles-claro-960.webp 960w, img/lector-ingles-claro-1600.webp 1600w" sizes="(min-width: 900px) 31vw, (min-width: 600px) 46vw, 92vw" width="960" height="540" loading="lazy" alt="La interfaz de Yuzora en inglés, con un mensaje abierto en el lector, en tema claro (datos de ejemplo)."><p class="strip"><b>Lector</b><span>Tema claro</span><span>English</span></p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="ch ch-faq" id="preguntas" aria-labelledby="t-preguntas">
+  <div class="faq-head"><div class="wrap"><h2 id="t-preguntas" data-rise>Preguntas</h2></div></div>
+  <dl class="faq">
+    <div class="qa"><div class="wrap"><dt>¿Cuánto cuesta?</dt><dd>Nada. Yuzora Mail es gratis y se descarga desde Microsoft Store.</dd></div></div>
+    <div class="qa"><div class="wrap"><dt>¿Funciona con otros correos?</dt><dd>No. Yuzora Mail funciona solo con cuentas de Gmail, y solo en Windows: no hay versión para otros sistemas ni para el móvil.</dd></div></div>
+    <div class="qa"><div class="wrap"><dt>¿Qué permisos pide a Google?</dt><dd>Saber qué cuenta está conectada y leer, modificar y enviar tu correo. Google no ofrece un permiso de «leer sí, enviar no»; Yuzora solo cambia o envía algo cuando tú lo pides, y nunca borra nada para siempre.</dd></div></div>
+    <div class="qa"><div class="wrap"><dt>¿Por qué Google avisa de que no está verificada?</dt><dd>Mientras Google no haya verificado la aplicación, al conectar verás el aviso «Google no ha verificado esta aplicación». Para seguir, elige «Configuración avanzada» y continúa.</dd></div></div>
+    <div class="qa"><div class="wrap"><dt>¿Lo programado funciona con Yuzora cerrado?</dt><dd>Programar un envío y posponer un correo funcionan con Yuzora abierto o en la bandeja de Windows. Si el equipo está apagado a esa hora, ocurre al abrir Yuzora.</dd></div></div>
+    <div class="qa"><div class="wrap"><dt>¿Cómo lo borro todo?</dt><dd>En Ajustes, Cuentas, pulsa «Desconectar»: Yuzora retira el acceso en Google y borra la copia local. Hazlo antes de desinstalar. Tu correo original sigue en Gmail.</dd></div></div>
+    <div class="qa"><div class="wrap"><dt>¿Dónde pido ayuda?</dt><dd>Escribe a <a href="mailto:yuzoramail@gmail.com">yuzoramail@gmail.com</a>. Contesta Albert Álvarez, que hace Yuzora.</dd></div></div>
+  </dl>
+</section>
+
+<section class="ch ch-cta" id="descargar" aria-labelledby="t-descargar">
+  <div class="wrap cta">
+    <h2 id="t-descargar">Yuzora Mail es gratis para Windows</h2>
+    <div class="cta-side">
+      <a class="btn btn-big" href="https://apps.microsoft.com/detail/9P05PDFFF6HR">Descargar en Microsoft Store</a>
+      <p>Se instala desde Microsoft Store. Solo necesitas tu cuenta de Gmail.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="ftile f-about"><p>Un programa de correo para Windows y Gmail, hecho por Albert Álvarez.</p><p class="small">Gmail es una marca de Google LLC. Windows y Microsoft Store son marcas de Microsoft.</p></div>
+  <nav class="ftile f-nav" aria-label="Enlaces del pie"><a href="#funciones">Funciones</a><a href="#privacidad">Privacidad</a><a href="#preguntas">Preguntas</a><a href="privacidad.html">Política de privacidad</a></nav>
+  <div class="ftile f-name"><p lang="ja" class="kanji" aria-hidden="true">夕空</p><p>Yuzora: el cielo del atardecer.</p></div>
+  <div class="ftile f-mail"><p>Contacto</p><a href="mailto:yuzoramail@gmail.com">yuzoramail@gmail.com</a></div>
+  <div class="ftile f-word"><svg class="word" role="img" aria-label="Yuzora"><use href="#yz-word"/></svg></div>
+  <a class="ftile f-go" href="https://apps.microsoft.com/detail/9P05PDFFF6HR"><span>Descargar en Microsoft Store</span>
+    <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M10 38L38 10M16 10H38V32" fill="none" stroke="currentColor" stroke-width="4"/></svg></a>
+</footer>
+</body>
+</html>
