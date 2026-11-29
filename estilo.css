@@ -296,7 +296,7 @@ a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1.
 .qa { padding-block: 56px; }
 .qa:nth-child(odd) { background: var(--azul); }
 .qa:nth-child(even) { background: var(--profundo); }
-.qa .wrap { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; }
+.qa { padding-inline: var(--m); } .qa { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; }
 .qa dt { grid-column: 1 / 6; font-size: var(--t3); font-weight: 700; line-height: 1.2; }
 .qa dd { grid-column: 7 / 13; max-width: 56ch; }
 
@@ -358,7 +358,7 @@ a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1.
   .hills { height: 40%; }
   .swatches { grid-template-rows: none; margin-top: 8px; }
   .sw { height: 52px; padding: 0 20px; display: flex; align-items: center; font-size: var(--t5); }
-  .intro, .g-head, .cta, .qa .wrap { grid-template-columns: 1fr; row-gap: 28px; }
+  .intro, .g-head, .cta, .qa { grid-template-columns: 1fr; row-gap: 28px; }
   .name-note { grid-row: auto; }
   .intro h2, .statement, .intro .plain, .name-note, .g-head h2, .g-head .sub, .cta h2, .cta-side, .qa dt, .qa dd { grid-column: 1 / -1; }
   .statement { font-size: 22px; }
@@ -397,7 +397,7 @@ a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1.
   .gallery { grid-template-columns: 1fr; gap: 20px; margin-top: 40px; }
   .faq-head { padding-bottom: 28px; }
   .qa { padding-block: 32px; }
-  .qa .wrap { row-gap: 12px; }
+  .qa { row-gap: 12px; }
   .qa dt { font-size: 22px; }
   .foot { grid-template-columns: 1fr 1fr; gap: 6px; }
   .ftile { padding: 20px; min-height: 0; }

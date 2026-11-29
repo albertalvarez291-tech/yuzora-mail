@@ -66,6 +66,8 @@ page = f'''<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Política de privacidad · Yuzora Mail</title>
 <meta name="description" content="Política de privacidad de Yuzora Mail, el programa de correo para Windows y Gmail: qué hace con tu cuenta de Google, qué guarda en tu equipo y cómo borrarlo.">

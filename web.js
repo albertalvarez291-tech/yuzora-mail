@@ -3,7 +3,6 @@
 (() => {
   const root = document.documentElement;
   root.classList.add('js');
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Entradas: cada pieza marcada sube en orden dentro de su sección.
   document.querySelectorAll('section, .board').forEach(sec => sec.querySelectorAll('[data-rise]').forEach((el, i) => el.style.setProperty('--i', i % 6)));
@@ -36,13 +35,22 @@
       ['LR', 'Lucía Romero', 'Fotos del verano', 'Te mando las fotos que faltaban del viaje', '30 jun', 'En la Papelera'],
     ];
     const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-    const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    // Se pinta con nodos y textContent (nunca innerHTML): lo que escribe el visitante no puede volverse HTML,
+    // y --n va por CSSOM porque la CSP no admite atributos style.
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
     const render = () => {
-      const t = fold(q.value.trim());
-      if (!t) { out.innerHTML = '<li class="empty">Escribe algo para buscar en los mensajes de ejemplo.</li>'; return; }
+      const raw = q.value.trim(), t = fold(raw);
+      if (!t) { out.replaceChildren(el('li', 'empty', 'Escribe algo para buscar en los mensajes de ejemplo.')); return; }
       const hits = M.filter(m => fold(m[1] + ' ' + m[2] + ' ' + m[3]).includes(t)).slice(0, 5);
-      out.innerHTML = hits.length ? hits.map((m, n) => `<li class="new" style="--n:${n}"><span class="av">${m[0]}</span><span class="r-main"><b>${esc(m[1])}</b><span>${esc(m[2])}</span></span><span class="r-date">${m[5] ? `<span class="place">${m[5]}</span>` : ''}${m[4]}</span></li>`).join('')
-        : `<li class="empty">Nada con «${esc(q.value.trim())}» en los mensajes de ejemplo.</li>`;
+      out.replaceChildren(...(hits.length ? hits.map((m, n) => {
+        const li = el('li', 'new'), main = el('span', 'r-main'), date = el('span', 'r-date');
+        li.style.setProperty('--n', n);
+        main.append(el('b', '', m[1]), el('span', '', m[2]));
+        if (m[5]) date.append(el('span', 'place', m[5]));
+        date.append(m[4]);
+        li.append(el('span', 'av', m[0]), main, date);
+        return li;
+      }) : [el('li', 'empty', `Nada con «${raw}» en los mensajes de ejemplo.`)]));
     };
     q.addEventListener('input', render);
     document.querySelectorAll('.tries button').forEach(b => b.addEventListener('click', () => { q.value = b.dataset.q; render(); }));

@@ -2,11 +2,13 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Página no encontrada · Yuzora Mail</title>
 <meta name="robots" content="noindex">
-<!-- GitHub Pages sirve esta página en cualquier ruta que no existe: la base hace que estilos e imágenes carguen desde la raíz del sitio. -->
-<script>if (location.pathname.startsWith("/yuzora-mail/")) document.write("<base href=\"/yuzora-mail/\">");</script>
+<!-- GitHub Pages sirve esta página en cualquier ruta que no existe: la base hace que estilos e imágenes carguen desde la raíz del sitio (fija y sin script, para que la CSP no necesite 'unsafe-inline'). -->
+<base href="/yuzora-mail/">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">

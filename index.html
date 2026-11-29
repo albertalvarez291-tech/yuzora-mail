@@ -2,9 +2,11 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yuzora Mail · programa de correo para Windows y Gmail</title>
-<meta name="description" content="Yuzora Mail es un programa de correo gratuito para Windows que trabaja directamente con tu cuenta de Gmail: sin servidores intermedios, sin rastreadores y con la copia de tu correo cifrada en tu equipo.">
+<meta name="description" content="Yuzora Mail es un programa de correo gratuito para Windows que trabaja directamente con tu cuenta de Gmail: sin servidores intermedios, sin rastreadores y con el contenido de tus mensajes cifrado en tu equipo.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1215" media="(prefers-color-scheme: dark)">
@@ -12,7 +14,7 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Yuzora Mail">
 <meta property="og:title" content="Yuzora Mail · programa de correo para Windows y Gmail">
-<meta property="og:description" content="Gratis en Microsoft Store. Habla solo con Google, guarda tu correo cifrado en tu equipo y no lleva analítica, publicidad ni rastreadores.">
+<meta property="og:description" content="Gratis en Microsoft Store. Tu correo solo va a Google, el contenido de tus mensajes se guarda cifrado en tu equipo y no lleva analítica, publicidad ni rastreadores.">
 <meta property="og:image" content="https://albertalvarez291-tech.github.io/yuzora-mail/img/og-yuzora-mail.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -45,7 +47,7 @@
   <div class="sky">
     <div class="hero-copy">
       <h1 id="t-inicio" data-rise>Yuzora Mail</h1>
-      <p class="lead" data-rise>Un programa de correo para Windows que trabaja directamente con tu cuenta de Gmail. Gratis, sin servidores intermedios y con la copia de tu correo cifrada en tu equipo.</p>
+      <p class="lead" data-rise>Un programa de correo para Windows que trabaja directamente con tu cuenta de Gmail. Gratis, sin servidores intermedios y con el contenido de tus mensajes cifrado en tu equipo.</p>
       <a class="btn" href="https://apps.microsoft.com/detail/9P05PDFFF6HR" data-rise>Descargar en Microsoft Store</a>
     </div>
     <picture class="hero-shot" data-rise>
@@ -58,7 +60,7 @@
 
 <section class="ch ch-intro" id="que-es" aria-labelledby="t-que-es">
   <div class="wrap intro">
-    <h2 id="t-que-es" data-rise>Tu Gmail, hecho programa de Windows</h2>
+    <h2 id="t-que-es" data-rise>Tu correo de Gmail, en un programa de Windows</h2>
     <p class="statement" data-rise>Recibidos, Principal, conversaciones y etiquetas en una ventana propia, con avisos de Windows y «Deshacer» al archivar, borrar o mover.</p>
     <p class="plain" data-rise>Es gratis, funciona solo en Windows y solo con cuentas de Gmail.</p>
     <aside class="name-note" data-rise>
@@ -77,7 +79,6 @@
       <input id="q" class="q" type="search" value="reserva" autocomplete="off" spellcheck="false">
       <ul class="results" id="resultados" aria-live="polite">
         <li><span class="av">BD</span><span class="r-main"><b>Biblioteca del Barrio</b><span>Tu reserva ya está disponible</span></span><span class="r-date">08:15</span></li>
-        <li><span class="av">MV</span><span class="r-main"><b>Marcos Vidal</b><span>Re: Cena del jueves</span></span><span class="r-date">07:02</span></li>
         <li><span class="av">BV</span><span class="r-main"><b>Brisa Viajes</b><span>Confirmación de tu reserva · Lisboa, 14–17 nov</span></span><span class="r-date">Ayer</span></li>
         <li><span class="av">PE</span><span class="r-main"><b>Premios Express</b><span>Tu reserva gratis te espera</span></span><span class="r-date"><span class="place">En Spam</span>12 oct</span></li>
         <li><span class="av">HM</span><span class="r-main"><b>Hotel Mirador</b><span>Factura de tu reserva de julio</span></span><span class="r-date"><span class="place">En la Papelera</span>3 jul</span></li>
@@ -166,7 +167,7 @@
             <li><b>Varios a la vez</b><span>Hasta 50 mensajes elegidos; «Deshacer» los devuelve todos.</span></li>
             <li><b>Posponer</b><span>Vuelve a Recibidos sin leer a la hora o el día que elijas.</span></li>
             <li><b>Darse de baja de un boletín</b><span>Yuzora no se da de baja por su cuenta: te lo deja preparado.</span></li>
-            <li><b>Nada se borra para siempre</b><span>«Eliminar» siempre es mandar a la Papelera de Gmail.</span></li>
+            <li><b>Yuzora no borra nada para siempre</b><span>«Eliminar» siempre es mandar a la Papelera de Gmail, que Google vacía a los 30 días.</span></li>
           </ul>
         </div>
         <div class="panel" id="p-escribir" role="tabpanel" aria-labelledby="tab-escribir">
@@ -202,8 +203,8 @@
         alt="Detalle de la pantalla Contactos de Yuzora en tema oscuro, con la indicación «Solo en este equipo» junto al título y la lista de contactos (datos de ejemplo).">
     </div>
     <div class="p-right">
-      <div data-rise><h3>Habla solo con Google</h3><p>Yuzora no tiene servidores ni cuentas propias: se conecta directamente a Gmail con el permiso que das en la página de Google. El desarrollador no recibe tu correo ni tus datos.</p></div>
-      <div data-rise><h3>Una copia cifrada en tu equipo</h3><p>El contenido de tus mensajes, los borradores y la agenda se guarda cifrado en tu equipo; el permiso de acceso y la clave, en el Administrador de credenciales de Windows.</p></div>
+      <div data-rise><h3>Tu correo solo va a Google</h3><p>Yuzora no tiene servidores ni cuentas propias: se conecta directamente a Gmail con el permiso que das en la página de Google. El desarrollador no recibe tu correo ni tus datos de Gmail.</p></div>
+      <div data-rise><h3>Cifrado en tu equipo</h3><p>El contenido de tus mensajes, los borradores y la agenda se guarda cifrado en tu equipo; el permiso de acceso y la clave, en el Administrador de credenciales de Windows.</p></div>
       <div data-rise><h3>Sin analítica ni publicidad</h3><p>Ni rastreadores. Las imágenes remotas se bloquean hasta que pulsas «Mostrar imágenes», y el correo se muestra en un visor aislado, sin scripts.</p></div>
       <div data-rise><h3>Lo borras cuando quieras</h3><p>«Desconectar» retira el acceso en Google y borra la copia local; «Restablecer datos locales» borra también la clave. Tu correo sigue en Gmail.</p></div>
       <a class="btn" href="privacidad.html" data-rise>Leer la política de privacidad</a>
@@ -231,13 +232,13 @@
 <section class="ch ch-faq" id="preguntas" aria-labelledby="t-preguntas">
   <div class="faq-head"><div class="wrap"><h2 id="t-preguntas" data-rise>Preguntas</h2></div></div>
   <dl class="faq">
-    <div class="qa"><div class="wrap"><dt>¿Cuánto cuesta?</dt><dd>Nada. Yuzora Mail es gratis y se descarga desde Microsoft Store.</dd></div></div>
-    <div class="qa"><div class="wrap"><dt>¿Funciona con otros correos?</dt><dd>No. Yuzora Mail funciona solo con cuentas de Gmail, y solo en Windows: no hay versión para otros sistemas ni para el móvil.</dd></div></div>
-    <div class="qa"><div class="wrap"><dt>¿Qué permisos pide a Google?</dt><dd>Saber qué cuenta está conectada y leer, modificar y enviar tu correo. Google no ofrece un permiso de «leer sí, enviar no»; Yuzora solo cambia o envía algo cuando tú lo pides, y nunca borra nada para siempre.</dd></div></div>
-    <div class="qa"><div class="wrap"><dt>¿Por qué Google avisa de que no está verificada?</dt><dd>Mientras Google no haya verificado la aplicación, al conectar verás el aviso «Google no ha verificado esta aplicación». Para seguir, elige «Configuración avanzada» y continúa.</dd></div></div>
-    <div class="qa"><div class="wrap"><dt>¿Lo programado funciona con Yuzora cerrado?</dt><dd>Programar un envío y posponer un correo funcionan con Yuzora abierto o en la bandeja de Windows. Si el equipo está apagado a esa hora, ocurre al abrir Yuzora.</dd></div></div>
-    <div class="qa"><div class="wrap"><dt>¿Cómo lo borro todo?</dt><dd>En Ajustes, Cuentas, pulsa «Desconectar»: Yuzora retira el acceso en Google y borra la copia local. Hazlo antes de desinstalar. Tu correo original sigue en Gmail.</dd></div></div>
-    <div class="qa"><div class="wrap"><dt>¿Dónde pido ayuda?</dt><dd>Escribe a <a href="mailto:yuzoramail@gmail.com">yuzoramail@gmail.com</a>. Contesta Albert Álvarez, que hace Yuzora.</dd></div></div>
+    <div class="qa"><dt>¿Cuánto cuesta?</dt><dd>Nada. Yuzora Mail es gratis y se descarga desde Microsoft Store.</dd></div>
+    <div class="qa"><dt>¿Funciona con otros correos?</dt><dd>No. Yuzora Mail funciona solo con cuentas de Gmail, y solo en Windows: no hay versión para otros sistemas ni para el móvil.</dd></div>
+    <div class="qa"><dt>¿Qué permisos pide a Google?</dt><dd>Saber qué cuenta está conectada y leer, modificar y enviar tu correo. Google no ofrece un permiso de «leer sí, enviar no»; Yuzora solo cambia o envía algo cuando tú lo pides, y nunca borra nada para siempre.</dd></div>
+    <div class="qa"><dt>¿Por qué Google avisa de que no está verificada?</dt><dd>Mientras Google no haya verificado la aplicación, al conectar verás el aviso «Google no ha verificado esta aplicación». Para seguir, elige «Configuración avanzada» y continúa.</dd></div>
+    <div class="qa"><dt>¿Lo programado funciona con Yuzora cerrado?</dt><dd>Programar un envío y posponer un correo funcionan con Yuzora abierto o en la bandeja de Windows. Si el equipo está apagado a esa hora, ocurre al abrir Yuzora.</dd></div>
+    <div class="qa"><dt>¿Cómo lo borro todo?</dt><dd>En Ajustes, Cuentas, pulsa «Desconectar»: Yuzora retira el acceso en Google y borra la copia local; «Restablecer datos locales» borra también la clave de cifrado. Hazlo antes de desinstalar. Tu correo original sigue en Gmail.</dd></div>
+    <div class="qa"><dt>¿Dónde pido ayuda?</dt><dd>Escribe a <a href="mailto:yuzoramail@gmail.com">yuzoramail@gmail.com</a>. Contesta el desarrollador de Yuzora.</dd></div>
   </dl>
 </section>
 
@@ -253,7 +254,7 @@
 </main>
 
 <footer class="foot">
-  <div class="ftile f-about"><p>Un programa de correo para Windows y Gmail, hecho por Albert Álvarez.</p><p class="small">Gmail es una marca de Google LLC. Windows y Microsoft Store son marcas de Microsoft.</p></div>
+  <div class="ftile f-about"><p>Yuzora Mail, un programa de correo para Windows y Gmail.</p><p class="small">Gmail y Google son marcas de Google LLC. Windows y Microsoft Store son marcas de Microsoft. Yuzora Mail no está afiliada a Google ni a Microsoft ni cuenta con su respaldo.</p></div>
   <nav class="ftile f-nav" aria-label="Enlaces del pie"><a href="#funciones">Funciones</a><a href="#privacidad">Privacidad</a><a href="#preguntas">Preguntas</a><a href="privacidad.html">Política de privacidad</a></nav>
   <div class="ftile f-mail"><p>Contacto</p><a href="mailto:yuzoramail@gmail.com">yuzoramail@gmail.com</a></div>
 </footer>
