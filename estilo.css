@@ -168,7 +168,7 @@ a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1.
   color: var(--ui-ink); border-radius: var(--r); }
 .results li.new { animation: row-in .45s var(--ease) both; animation-delay: calc(var(--n, 0) * 50ms); }
 .results li.empty { grid-template-columns: 1fr; color: var(--ui-2); }
-.av { width: 40px; height: 40px; border-radius: 50%; background: var(--ui-soft); display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+.av { width: 40px; height: 40px; border-radius: 50% 50% 50% 14%; background: var(--ui-soft); display: grid; place-items: center; font-size: 13px; font-weight: 700; }
 .r-main { display: grid; min-width: 0; }
 .r-main b { font-weight: 600; }
 .r-main span { color: var(--ui-2); font-size: var(--t5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
