@@ -77,3 +77,98 @@
     pick(tabs[0]);
   });
 })();
+
+// Animaciones como en la app: el sobre vuela soltando pétalos, las filas entran escalonadas,
+// la lente se desliza entre pestañas y «Redactar» respira. Con «reducir movimiento» no hace nada.
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !document.body.animate) return;
+  document.documentElement.classList.add('fx');
+  const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)', IN_OUT = 'cubic-bezier(0.5, 0, 0.2, 1)', GLIDE = 'cubic-bezier(.34, 1.22, .5, 1)';
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const play = (el, kf, ms, o = {}) => el && el.animate(kf, { duration: ms, easing: o.easing ?? EASE, delay: o.delay ?? 0, fill: 'backwards' });
+  const enter = (els, step = 32) => els.forEach((el, i) => play(el, [{ opacity: 0, transform: 'translateY(18px) scale(0.97)' }, { opacity: 1, transform: 'none' }], 340, { delay: 40 + i * step }));
+  const pulse = el => play(el, [{ transform: 'scale(1)' }, { transform: 'scale(1.14)', offset: 0.45 }, { transform: 'scale(1)' }], 240);
+  const center = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+
+  const petal = (x, y, kf, ms, delay, gold) => {
+    const p = document.createElement('span');
+    p.className = gold ? 'fx-petal gold' : 'fx-petal'; p.setAttribute('aria-hidden', 'true');
+    p.style.left = `${x - 6}px`; p.style.top = `${y - 8}px`;
+    document.body.append(p);
+    const a = p.animate(kf, { duration: ms, easing: EASE, delay, fill: 'both' });
+    a.onfinish = a.oncancel = () => p.remove();
+  };
+  const burst = (x, y, n = 6, reach = 38, delay = 0, gold = false) => {
+    for (let k = 0; k < n; k++) {
+      const turn = (k / n) * 2 * Math.PI + k, d = reach * (0.65 + ((k * 7) % 5) / 9), dx = Math.cos(turn) * d, dy = Math.sin(turn) * d;
+      petal(x, y, [{ transform: 'translate(0, 0) rotate(0deg) scale(0.4)', opacity: 0 }, { transform: `translate(${dx * 0.8}px, ${dy * 0.8}px) rotate(${turn * 60}deg) scale(1)`, opacity: 1, offset: 0.45 },
+        { transform: `translate(${dx}px, ${dy + 18}px) rotate(${turn * 60 + 90}deg) scale(0.7)`, opacity: 0 }], 700, delay, gold);
+    }
+  };
+  const flyTo = (from, to, ms = 800) => {
+    if (!from || !to) return;
+    const [x, y] = center(from), [bx, by] = center(to), dx = bx - x, dy = by - y, up = Math.min(0, dy) - 110;
+    const ghost = new Image();
+    ghost.src = 'img/marca.svg'; ghost.alt = ''; ghost.className = 'fly-ghost';
+    ghost.style.left = `${x - 28}px`; ghost.style.top = `${y - 22}px`;
+    document.body.append(ghost);
+    const at = k => ({ x: 2 * (1 - k) * k * (dx / 2) + k * k * dx, y: 2 * (1 - k) * k * up + k * k * dy });
+    const a = ghost.animate(Array.from({ length: 11 }, (_, i) => {
+      const k = i / 10, p = at(k);
+      return { transform: `translate(${p.x}px, ${p.y}px) scale(${k < 0.15 ? 0.5 + k * 5 : 1.25 - k * 0.85}) rotate(${-14 * Math.sin(k * Math.PI)}deg)`, opacity: k > 0.95 ? 0.2 : 1 };
+    }), { duration: ms, easing: IN_OUT, fill: 'forwards' });
+    for (const k of [0.2, 0.4, 0.6]) burst(x + at(k).x, y + at(k).y, 2, 22, ms * k);
+    a.onfinish = () => { ghost.remove(); pulse(to); };
+    a.oncancel = () => ghost.remove();
+  };
+  const once = (el, fn, threshold = 0.5) => {
+    if (!el) return;
+    const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o.disconnect(); fn(); } }, { threshold });
+    o.observe(el);
+  };
+
+  // Portada: la ventana crece en círculo desde el botón, como la hoja del redactor desde «Redactar».
+  const shot = $('.hero-shot img'), cta = $('.hero-copy .btn');
+  play(shot, [{ clipPath: 'circle(0% at 50% 0)' }, { clipPath: 'circle(95% at 50% 0)' }], 1100, { delay: 500, easing: IN_OUT });
+  if (cta) setTimeout(() => burst(...center(cta), 9, 90), 500);
+  $$('.btn').forEach(b => b.addEventListener('pointerdown', e => burst(e.clientX, e.clientY, 7, 34)));
+
+  // La línea de cada sección se dibuja al llegar.
+  $$('main .ch').forEach(s => once(s, () => s.classList.add('seen'), 0.08));
+
+  // Búsqueda: los resultados entran como las filas de la lista.
+  once($('#resultados'), () => enter($$('#resultados li')));
+
+  // Cada función hace su gesto al verse, y lo repite al pasar el ratón.
+  const gesto = (sel, fn) => { const t = $(sel); once(t, () => setTimeout(fn, 250)); t?.addEventListener('pointerenter', fn); };
+  gesto('.t-undo', () => flyTo($('.t-undo figcaption b'), $('.t-undo .toast')));
+  gesto('.t-schedule', () => flyTo($('.send-btn'), $('.when'), 900));
+  gesto('.t-toast', () => play($('.notif'), [{ opacity: 0, transform: 'translateX(60px)' }, { opacity: 1, transform: 'none' }], 520));
+  gesto('.t-snooze', () => play($('.chip'), [{ opacity: 0, transform: 'scale(0.6)' }, { opacity: 1, transform: 'none' }], 460, { easing: GLIDE }));
+  gesto('.t-unsub', () => play($('.menu-item'), [{ opacity: 0, transform: 'translateY(14px) scale(0.98)' }, { opacity: 1, transform: 'none' }], 340));
+  gesto('.t-start', () => play($('.toggle i'), [{ transform: 'translateX(-1em)' }, { transform: 'none' }], 460, { easing: GLIDE }));
+  gesto('.t-bulk', () => {
+    $$('.t-bulk .ck.on').forEach((c, i) => play(c, [{ transform: 'scale(0)' }, { transform: 'scale(1.35)', offset: 0.6 }, { transform: 'scale(1)' }], 380, { delay: i * 160 }));
+    const star = $$('.bulkbar span')[1];
+    if (star) setTimeout(() => { pulse(star); burst(...center(star), 7, 30, 0, true); }, 420);
+  });
+
+  // Pestañas: una lente que se desliza hasta la elegida, y sus filas entran escalonadas.
+  const list = $('.tablist');
+  if (list && !list.hidden) {
+    const lens = document.createElement('span');
+    lens.className = 'lens'; lens.setAttribute('aria-hidden', 'true');
+    list.prepend(lens);
+    const move = () => {
+      const t = list.querySelector('[aria-selected="true"]');
+      lens.style.width = `${t.offsetWidth}px`; lens.style.height = `${t.offsetHeight}px`;
+      lens.style.transform = `translate(${t.offsetLeft}px, ${t.offsetTop}px)`;
+    };
+    move(); addEventListener('resize', move);
+    new MutationObserver(ms => {
+      if (!ms.some(m => m.target.getAttribute('aria-selected') === 'true')) return;
+      move();
+      enter($$(`#${list.querySelector('[aria-selected="true"]').getAttribute('aria-controls')} .bands li`));
+    }).observe(list, { subtree: true, attributeFilter: ['aria-selected'] });
+  }
+})();

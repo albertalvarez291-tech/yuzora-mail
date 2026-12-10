@@ -559,3 +559,69 @@ body { background: var(--bg); color: var(--ink); }
   .foot { grid-template-columns: 1fr; }
   .f-about, .f-nav, .f-mail { grid-column: 1 / -1; }
 }
+
+/* ══ Como la app (10-dic-2026): grises suaves, botón de «Redactar», pétalo, pestañas ══ */
+:root { --bg: #F8FAFA; --surface: #EBEFF1; --line: #DAE1E3; --ink: #1D1D1F; --ink-2: #515154; --ui: #FFFFFF; --ui-ink: #1D1D1F; --ui-soft: #E2E8EA; --sel: #107072; --r: 14px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #1C1C1E; --surface: #252527; --line: #333336; --ink: #F5F5F7; --ink-2: #D0D0D5; --ui: #2C2C2E; --ui-ink: #F5F5F7; --ui-soft: #3A3A3D; } }
+
+/* Botones como «Redactar» */
+.btn.btn.btn { border-radius: 13px; color: #052529; background: linear-gradient(155deg, #A9E4E2, #3CC2BF 52%, #35A9A6);
+  box-shadow: inset 1px 1px 1px rgb(255 255 255 / 0.9), 0 8px 22px -8px #3CC2BF; }
+.btn.btn.btn:hover { background: linear-gradient(155deg, #C2EEEC, #4CCECB 52%, #3CB6B3); box-shadow: inset 1px 1px 1px #fff, 0 10px 26px -8px #3CC2BF; }
+
+/* Entre secciones, la línea de los días de la lista */
+main .ch { border-top: 1px solid var(--line); border-image: linear-gradient(90deg, var(--accent), rgb(246 169 203 / 0.7), transparent 62%) 1; }
+
+/* Búsqueda: los dos primeros, sin leer, con pétalo */
+.av { background: color-mix(in srgb, var(--accent) 14%, var(--ui)); }
+.results li:nth-child(-n+2) { background: color-mix(in srgb, var(--accent) 9%, var(--ui)); }
+.results li:nth-child(-n+2) .av { position: relative; }
+.results li:nth-child(-n+2) .av::after, .notif .n-app::before { content: ""; width: 12px; height: 17px; background: linear-gradient(45deg, #FFB3CF, #EC6A9F 55%, #D94583);
+  -webkit-mask: url(img/petalo.svg) center / contain no-repeat; mask: url(img/petalo.svg) center / contain no-repeat; }
+.results li:nth-child(-n+2) .av::after { position: absolute; top: -5px; right: -2px; }
+.notif .n-app::before { display: inline-block; width: 9px; height: 13px; margin-right: 6px; vertical-align: -2px; }
+
+/* Pestañas como el selector «Todos / No leídos» */
+.tablist { gap: 4px; padding: 4px; background: var(--surface); border-radius: 15px; }
+.tablist button { background: transparent; border: 0; border-radius: 11px; min-height: 52px; }
+.tablist button[aria-selected="true"] { background: var(--sel); color: #FFFFFF; }
+
+/* Los dibujos de cada función, con las esquinas de la app */
+.toast, .bulkbar, .menu-item { border-radius: 0.7em; }
+.notif { border-radius: 0.8em; }
+.n-btns span { border-radius: 0.55em; }
+.send-btn { border-radius: 0.55em; color: #052529; background: linear-gradient(155deg, #A9E4E2, #3CC2BF 52%, #35A9A6); }
+
+/* Sin estirar el selector, y el aviso y las insignias en el gris oscuro de la app (no en azul) */
+.tablist { align-self: start; }
+.toast, .results .place { background: #2C2C2E; color: #F5F5F7; }
+@media (prefers-color-scheme: dark) { .toast, .results .place { background: #3A3A3D; } }
+
+/* ── Movimiento como en la app (web.js pone .fx; con «reducir movimiento» nada de esto existe) ── */
+.fx-petal { position: fixed; z-index: 81; width: 12px; height: 16px; pointer-events: none; background: linear-gradient(45deg, #FFB3CF, #E45C96);
+  -webkit-mask: url(img/petalo.svg) center / contain no-repeat; mask: url(img/petalo.svg) center / contain no-repeat; }
+.fx-petal.gold { background: linear-gradient(45deg, #FFE08A, #E8A317); }
+.fly-ghost { position: fixed; z-index: 80; width: 56px; height: 44px; pointer-events: none; }
+.fx main .ch { position: relative; border-image: none; border-top-color: transparent; }
+.fx main .ch::before { content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 1px; transform: scaleX(0); transform-origin: left;
+  background: linear-gradient(90deg, var(--accent), rgb(246 169 203 / 0.7), transparent 62%); transition: transform 900ms var(--ease); }
+.fx main .ch.seen::before { transform: none; }
+.fx .results li.new { animation: fx-row 340ms var(--ease) both; animation-delay: calc(40ms + var(--n, 0) * 32ms); }
+@keyframes fx-row { from { opacity: 0; transform: translateY(18px) scale(0.97); } }
+.fx .results li:nth-child(-n+2) .av::after { animation: fx-fall 900ms ease-in-out 350ms both; }
+.fx .ch-search:not(.seen) .results li .av::after { animation-play-state: paused; }
+@keyframes fx-fall { 0% { transform: translate(70px, -90px) rotate(-70deg) scale(1.5); opacity: 0; } 30% { transform: translate(18px, -58px) rotate(35deg) scale(1.35); opacity: 1; }
+  55% { transform: translate(34px, -30px) rotate(-30deg) scale(1.2); } 80% { transform: translate(-6px, -10px) rotate(20deg) scale(1.1); } 100% { transform: none; opacity: 1; } }
+.fx .btn:hover { animation: fx-breathe 1.6s ease-in-out infinite; }
+@keyframes fx-breathe { 50% { transform: scale(1.035); } }
+@media (min-width: 761px) { .fx .tablist { position: relative; } }
+.fx .tablist .lens { position: absolute; left: 0; top: 0; border-radius: 11px; background: var(--sel); transition: transform 420ms cubic-bezier(.34, 1.22, .5, 1), width 420ms cubic-bezier(.34, 1.22, .5, 1), height 420ms cubic-bezier(.34, 1.22, .5, 1); }
+.fx .tablist button { position: relative; z-index: 1; }
+.fx .tablist button[aria-selected="true"], .fx .tablist button:hover[aria-selected="true"] { background: transparent; }
+
+/* Un solo resultado no se estira; en ventanas medianas el reloj y el aviso no se cortan */
+.results { align-content: start; }
+@media (min-width: 901px) and (max-width: 1279px) { .t-snooze .ui { font-size: 17px; right: 16px; left: 16px; } .t-snooze .chip { white-space: normal; } .t-toast .ui { font-size: 14px; left: 16px; right: 16px; } }
+/* La política de privacidad, con los mismos grises; en el móvil los botones del aviso van uno debajo de otro */
+:root:root { --doc-ink: var(--ink); --doc-2: var(--ink-2); --doc-soft: var(--surface); }
+@media (max-width: 480px) { .n-btns { grid-template-columns: 1fr; } .notif .n-sub { white-space: normal; } }
