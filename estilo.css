@@ -625,3 +625,15 @@ main .ch { border-top: 1px solid var(--line); border-image: linear-gradient(90de
 /* La política de privacidad, con los mismos grises; en el móvil los botones del aviso van uno debajo de otro */
 :root:root { --doc-ink: var(--ink); --doc-2: var(--ink-2); --doc-soft: var(--surface); }
 @media (max-width: 480px) { .n-btns { grid-template-columns: 1fr; } .notif .n-sub { white-space: normal; } }
+
+.p-left picture { display: contents; }
+/* ── Móvil: capturas recortadas para que se lean, menos hueco entre secciones y enlaces cómodos de tocar ── */
+@media (max-width: 600px) {
+  :root { --gap-sec: 64px; }
+  .hero-shot { height: auto; }
+  .gallery .g img { aspect-ratio: 4 / 3; }
+  .t-unsub .ui { left: 12px; right: 12px; white-space: normal; }
+  .t-unsub .menu-item { width: auto; }
+  .f-nav a, .f-mail a { display: inline-block; padding-block: 10px; }
+  .tablist button { align-content: center; }
+}
