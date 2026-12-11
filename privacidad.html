@@ -36,7 +36,7 @@
 <main>
   <div class="doc-head">
     <h1>Política de privacidad de Yuzora Mail</h1>
-    <p class="meta">Última actualización: 2 de diciembre de 2026. Versión del texto: 10.</p>
+    <p class="meta">Última actualización: 11 de diciembre de 2026. Versión del texto: 11.</p>
   </div>
   <div class="doc-body">
     <nav class="toc" aria-labelledby="t-indice">
@@ -62,7 +62,7 @@
 <p>1. Yuzora Mail es un programa de correo para Windows que habla directamente con tu cuenta de Gmail. No tiene servidores ni cuentas propias.</p>
 <p>2. Guarda una copia de tu correo solo en tu ordenador (en gran parte cifrada) y las credenciales en el Administrador de credenciales de Windows.</p>
 <p>3. Yo, el desarrollador, no recibo ni tu correo ni tus datos de Gmail. No hay analítica, publicidad, rastreadores ni inteligencia artificial.</p>
-<p>4. Para borrar lo que guarda en tu equipo, pulsa «Desconectar» o «Restablecer datos locales» en Ajustes, antes de desinstalar.</p>
+<p>4. Para borrar lo que guarda en tu equipo, pulsa «Desconectar» en Ajustes, Cuenta, antes de desinstalar. Tus preferencias (incluida la firma) y la clave de cifrado se quedan en tu equipo.</p>
 <p>5. Contacto: <a href="mailto:yuzoramail@gmail.com">yuzoramail@gmail.com</a></p>
 </div>
 <h2 id="apartado-1">1. Quién es quién</h2>
@@ -100,15 +100,16 @@
 <ul>
 <li>Copia local de los mensajes: mientras la cuenta esté conectada, con un tope por carpeta: como mucho los 1.000 mensajes más recientes de cada carpeta y 200 MiB de textos y adjuntos incrustados por cuenta. Lo más antiguo, también lo que trajiste con una búsqueda o una etiqueta, sale de la copia local (nunca de Gmail) en la siguiente sincronización si pasa del tope, y se vuelve a descargar si lo abres.</li>
 <li>Borradores: hasta que los envíes o los descartes, máximo 50 por cuenta; la copia de tu equipo se borra al desconectar la cuenta. Los que estén guardados en Gmail siguen allí, como cualquier borrador de Gmail, hasta que los envíes o los borres.</li>
-<li>Agenda: hasta que quites cada contacto en la pantalla Contactos (o la cuenta se desconecte con «Desconectar»; «Restablecer datos locales» también la borra). Si vuelves a escribir a alguien que quitaste, se guarda otra vez.</li>
+<li>Agenda: hasta que quites cada contacto en la pantalla Contactos (o la cuenta se desconecte con «Desconectar»). Si vuelves a escribir a alguien que quitaste, se guarda otra vez.</li>
 <li>Cola de salida: un mensaje pendiente se envía en cuanto hay conexión (o, si lo programaste, a su hora, con el texto y los adjuntos guardados cifrados hasta entonces). Si no puede enviarse, o pasan 24 horas desde que debía salir, deja de intentarse pero se conserva, cifrado y con sus adjuntos, hasta 30 días para que puedas reintentarlo o descartarlo (al descartarlo se borra al instante).</li>
 <li>Anotación de un envío ya hecho (sin asunto, texto ni destinatarios): 7 días.</li>
 <li>Cola de acciones: sin enviar, hasta que Google lo confirme o pasen 24 horas; confirmada, unos 3 minutos; fallida, 24 horas.</li>
 <li>Lo pospuesto: hasta que el correo vuelve a Recibidos, lo mueves tú o desconectas la cuenta.</li>
-<li>Token de Google: hasta que pulses «Desconectar» o «Restablecer datos locales». Clave de cifrado de la copia local: hasta que pulses «Restablecer datos locales» («Desconectar» borra los mensajes pero deja la clave, que sin la base no sirve para nada).</li>
+<li>Token de Google: hasta que pulses «Desconectar». Clave de cifrado de la copia local: se queda en tu equipo («Desconectar» borra los mensajes pero deja la clave, que sin la base no sirve para nada). Si Yuzora no puede abrir tus datos, te ofrece «Restablecer datos locales», que borra la copia local, el token y la clave.</li>
+<li>Preferencias, incluida la firma: se conservan en tu equipo aunque desconectes la cuenta. Para que la firma no se quede, bórrala en Ajustes antes de desconectar.</li>
 <li>Mensajes que me escribas a la dirección de contacto: 12 meses desde la última respuesta, solo para atender tu consulta.</li>
 </ul>
-<p>Cómo borrarlo todo: en Ajustes, Cuentas, «Desconectar»: Yuzora revoca el acceso en Google, borra la credencial de Windows y borra la copia local. Si no hay conexión para revocar, te lo dirá y podrás retirar el acceso en <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>. «Restablecer datos locales» borra además la clave de cifrado. Si desinstalas Yuzora sin desconectar antes, Windows puede conservar esas credenciales y el acceso seguirá activo en Google hasta que lo retires en esa dirección: desconecta antes de desinstalar. Si más adelante vuelves a instalar Yuzora y la abres sin conectar ninguna cuenta, a partir de la versión 1.0.28 borra esa credencial que quedó sin dueño y, si hay conexión, revoca también el acceso en Google. Tu correo original sigue en Gmail y no se toca. Los adjuntos que hayas guardado en Descargas no se borran (son tus archivos).</p>
+<p>Cómo borrarlo todo: en Ajustes, Cuenta, «Desconectar»: Yuzora revoca el acceso en Google, borra la credencial de Windows y borra la copia local. Si no hay conexión para revocar, te lo dirá y podrás retirar el acceso en <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>. Se conservan tus preferencias y la clave de cifrado. «Restablecer datos locales», que solo aparece cuando Yuzora no puede abrir tus datos, borra además la clave. Si desinstalas Yuzora sin desconectar antes, Windows puede conservar esas credenciales y el acceso seguirá activo en Google hasta que lo retires en esa dirección: desconecta antes de desinstalar. Si más adelante vuelves a instalar Yuzora y la abres sin conectar ninguna cuenta, a partir de la versión 1.0.28 borra esa credencial que quedó sin dueño y, si hay conexión, revoca también el acceso en Google. Tu correo original sigue en Gmail y no se toca. Los adjuntos que hayas guardado en Descargas no se borran (son tus archivos).</p>
 <h2 id="apartado-5">5. Con quién se comparte</h2>
 <p>No comparto tus datos con nadie. Yuzora no envía tu correo a ningún servicio que no sea Google (para leer, ordenar o enviar tu correo y, si lo tienes activado, guardar tus borradores en tu Gmail). Los únicos destinatarios de datos son:</p>
 <ul>
@@ -126,7 +127,7 @@
 <p lang="en">Yuzora Mail's use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy (<a href="https://developers.google.com/terms/api-services-user-data-policy">https://developers.google.com/terms/api-services-user-data-policy</a>), including the Limited Use requirements.</p>
 <p>En español: el uso y la transferencia a cualquier otra aplicación de la información que Yuzora Mail recibe de las API de Google cumplirán la Política de datos de usuario de los servicios de API de Google, incluidos los requisitos de uso limitado. Concretamente, Yuzora usa los datos de Gmail solo para (a) mostrártelos (incluidos los resultados de las búsquedas y las etiquetas que tú pides), (b) enviar lo que tú escribes, (c) hacer en tu correo, cuando tú lo pides, los cambios de archivar (y devolver a Recibidos lo archivado), posponer, Papelera, Spam, destacar, leído y poner o quitar tus etiquetas propias, y (d) volver a leer para abrir, guardar, imprimir o reenviar los adjuntos que tú pides. No los transfiere a nadie, no los usa para publicidad ni para crear o entrenar modelos de IA, y yo no tengo acceso a ellos: no hay servidores y solo tú, desde tu equipo, puedes leerlos.</p>
 <h2 id="apartado-7">7. Tus derechos</h2>
-<p>Como Yuzora no recibe ni guarda tus datos fuera de tu equipo, tú los controlas directamente: acceder (están en tu equipo y en tu Gmail), suprimirlos («Desconectar», «Restablecer datos locales») y retirar el permiso en cualquier momento (Google).</p>
+<p>Como Yuzora no recibe ni guarda tus datos fuera de tu equipo, tú los controlas directamente: acceder (están en tu equipo y en tu Gmail), suprimirlos («Desconectar») y retirar el permiso en cualquier momento (Google).</p>
 <p>Para lo que yo trato de ti (los mensajes que me escribas por correo, y los datos de terceros que contengan si reenvías algo) puedes pedirme acceso, rectificación, supresión, limitación y oposición escribiendo a <a href="mailto:yuzoramail@gmail.com">yuzoramail@gmail.com</a>. Trato esos mensajes porque me los envías para pedir ayuda o información y mi interés legítimo es atenderte (artículo 6.1.f del RGPD); no los uso para nada más ni los cedo. El buzón de contacto está en Gmail: Google (Google Ireland Limited y, en su caso, Google LLC) actúa como mi proveedor de correo y puede tratar esos mensajes fuera del Espacio Económico Europeo, al amparo de las garantías que Google declara (marco de privacidad de datos UE-EE. UU. o cláusulas contractuales tipo). Puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es">https://www.aepd.es</a>).</p>
 <h2 id="apartado-8">8. Menores</h2>
 <p>Yuzora no está dirigido a menores de 14 años y no recoge datos de nadie: la cuenta de Google es la del usuario (Google establece sus propias edades mínimas).</p>
