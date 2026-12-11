@@ -130,6 +130,8 @@ a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1.
 .hero-copy { text-align: center; display: grid; justify-items: center; }
 .lead { max-width: 40ch; margin-top: 32px; font-size: var(--t4); text-wrap: pretty; }
 .hero-copy .btn { margin-top: 32px; }
+.lang-link { margin-top: 12px; font-size: var(--t5); }
+.lang-link a { display: inline-block; padding-block: 8px; }
 .hero-shot { margin-top: clamp(36px, 5vh, 56px); width: min(80%, 1240px); flex: none; }
 .hero-shot img { width: 100%; border-radius: var(--r) var(--r) 0 0; }
 .swatches { display: grid; grid-template-rows: repeat(5, 1fr); border-radius: var(--r); overflow: hidden; }

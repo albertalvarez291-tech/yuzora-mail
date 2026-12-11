@@ -19,7 +19,22 @@
   // Búsqueda de ejemplo: filtra mensajes ficticios por remitente, asunto o extracto, como el buscador de Yuzora.
   const q = document.getElementById('q'), out = document.getElementById('resultados');
   if (q && out) {
-    const M = [
+    const en = document.documentElement.lang === 'en';
+    const M = en ? [
+      ['LR', 'Lucía Romero', 'Photos from Saturday in the hills', 'Hi! I have uploaded the photos from Saturday’s hike', '09:41', ''],
+      ['NL', 'Neighbourhood Library', 'Your reservation is ready', 'Hello: the book you reserved, The Garden of Paths', '08:15', ''],
+      ['MV', 'Marcos Vidal', 'Re: Dinner on Thursday', 'Great, Thursday at nine then. I will book for six', '07:02', ''],
+      ['EP', 'Elena Prieto', 'Design proposal for the cover', 'Here are two directions for the cover', 'Mon', ''],
+      ['OG', 'Ola Gym', 'New times for the evening classes', 'From Monday 3 November, the classes', 'Oct 20', ''],
+      ['BT', 'Brisa Travel', 'Your reservation is confirmed · Lisbon, 14–17 Nov', 'Thank you for booking with us. Reference', 'Yesterday', ''],
+      ['RA', 'Residents’ Association', 'Minutes of the October meeting', 'Dear neighbours: Attached are the minutes', 'Yesterday', ''],
+      ['RW', 'Ruedas Workshop', 'Your bike is ready', 'Hello: we have finished the service: new chain', 'Sun', ''],
+      ['AR', 'Autumn Reads', 'Five books for November', 'This month, five picks for long afternoons', 'Sat', ''],
+      ['PN', 'Pablo Navarro', 'Notes from the Rust talk', 'As promised, here are my notes from the talk', 'Oct 18', ''],
+      ['PE', 'Prize Express', 'Your free reservation is waiting', 'Click here to claim your prize before Friday', 'Oct 12', 'In Spam'],
+      ['HM', 'Hotel Mirador', 'Invoice for your July reservation', 'Attached is the invoice for your stay from 3 to 6 July', 'Jul 3', 'In Trash'],
+      ['LR', 'Lucía Romero', 'Summer photos', 'Here are the photos missing from the trip', 'Jun 30', 'In Trash'],
+    ] : [
       ['LR', 'Lucía Romero', 'Fotos del sábado en la sierra', '¡Hola! Ya he subido las fotos de la ruta del sábado', '09:41', ''],
       ['BD', 'Biblioteca del Barrio', 'Tu reserva ya está disponible', 'Hola: El libro que reservaste, El jardín de los senderos', '08:15', ''],
       ['MV', 'Marcos Vidal', 'Re: Cena del jueves', 'Perfecto, entonces el jueves a las nueve. Reservo para seis', '07:02', ''],
@@ -40,7 +55,7 @@
     const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
     const render = () => {
       const raw = q.value.trim(), t = fold(raw);
-      if (!t) { out.replaceChildren(el('li', 'empty', 'Escribe algo para buscar en los mensajes de ejemplo.')); return; }
+      if (!t) { out.replaceChildren(el('li', 'empty', en ? 'Type something to search the sample messages.' : 'Escribe algo para buscar en los mensajes de ejemplo.')); return; }
       const hits = M.filter(m => fold(m[1] + ' ' + m[2] + ' ' + m[3]).includes(t)).slice(0, 5);
       out.replaceChildren(...(hits.length ? hits.map((m, n) => {
         const li = el('li', 'new'), main = el('span', 'r-main'), date = el('span', 'r-date');
@@ -50,7 +65,7 @@
         date.append(m[4]);
         li.append(el('span', 'av', m[0]), main, date);
         return li;
-      }) : [el('li', 'empty', `Nada con «${raw}» en los mensajes de ejemplo.`)]));
+      }) : [el('li', 'empty', en ? `Nothing with “${raw}” in the sample messages.` : `Nada con «${raw}» en los mensajes de ejemplo.`)]));
     };
     q.addEventListener('input', render);
     document.querySelectorAll('.tries button').forEach(b => b.addEventListener('click', () => { q.value = b.dataset.q; render(); }));
