@@ -27,7 +27,9 @@
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="inicio.css">
 <script src="web.js" defer></script>
+  <script src="inicio.js" defer></script>
 </head>
 <body class="home">
 <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
@@ -36,24 +38,25 @@
 <a class="skip" href="#contenido">Skip to content</a>
 
 <header class="bar" id="barra">
-  <nav aria-label="Sections">
-    <a href="#funciones">Features</a>
-    <a href="#privacidad">Privacy</a>
-    <a href="#preguntas">Questions</a>
-  </nav>
-  <a class="btn btn-sm" href="https://apps.microsoft.com/detail/9P05PDFFF6HR">Download</a>
-</header>
+      <nav class="nav-pc" aria-label="Sections"><a href="#funciones">Features</a><a href="#apariencia">Appearance</a><a href="#privacidad">Privacy</a><a href="#novedades">What's new</a><a href="#preguntas">Questions</a></nav>
+      <details class="menu"><summary>Menu</summary><nav aria-label="Sections"><a href="#funciones">Features</a><a href="#apariencia">Appearance</a><a href="#privacidad">Privacy</a><a href="#novedades">What's new</a><a href="#preguntas">Questions</a></nav></details>
+      <p class="lang"><a href="index.html" hreflang="es" lang="es">ES</a> <b aria-current="true">EN</b></p>
+      <a class="btn btn-sm" href="https://apps.microsoft.com/detail/9P05PDFFF6HR">Download</a>
+    </header>
 
-<main id="contenido">
+    <main id="contenido">
 <section class="hero" id="inicio" aria-labelledby="t-inicio">
   <div class="sky">
     <div class="hero-copy">
-      <h1 id="t-inicio" data-rise>Yuzora Mail</h1>
-      <p class="lead" data-rise>An email app for Windows that works directly with your Gmail account. Free, with no servers in between and the content of your messages encrypted on your PC.</p>
-      <a class="btn" href="https://apps.microsoft.com/detail/9P05PDFFF6HR" data-rise>Get it from Microsoft Store</a>
-      <p class="lang-link" data-rise><a href="index.html" hreflang="es" lang="es">Ver en español</a></p>
-    </div>
-    <picture class="hero-shot" data-rise>
+          <img class="h-mark" src="img/marca.svg" width="104" height="81" alt="">
+          <h1 id="t-inicio">Yuzora Mail</h1>
+          <p class="claim">Your mail. Your space.</p>
+          <p class="lead">Gmail on your Windows desktop, with no servers in between and the content of your messages encrypted on your PC.</p>
+          <a class="btn" href="https://apps.microsoft.com/detail/9P05PDFFF6HR">Get it free from Microsoft Store</a>
+          <p class="compat">Windows 10 (version 1903 or later) and Windows 11 · 64-bit · Gmail accounts only</p>
+          <p class="compat"><a href="#google">Google has not verified Yuzora yet: what that means</a></p>
+        </div>
+        <picture class="hero-shot" data-rise>
       <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="img/en/m-portada-oscuro.webp">
       <source media="(max-width: 600px)" srcset="img/en/m-portada-claro.webp">
       <source media="(prefers-color-scheme: dark)" srcset="img/en/lector-oscuro-1600.webp 1600w, img/en/lector-oscuro-960.webp 960w" sizes="(min-width: 900px) 70vw, 94vw">
@@ -223,7 +226,10 @@
       <h2 id="t-apariencia" data-rise>Appearance</h2>
       <p class="sub" data-rise>Light, dark or Windows setting; eight accent colors; three text sizes and three list styles; as much transparency as you like; in English or Spanish.</p>
     </div>
-    <ul class="gallery">
+    <div class="filtros" role="group" aria-label="Filter screenshots" hidden>
+          <button type="button" data-f="" aria-pressed="true">All</button><button type="button" data-f="claro" aria-pressed="false">Light theme</button><button type="button" data-f="oscuro" aria-pressed="false">Dark theme</button>
+        </div>
+        <ul class="gallery">
       <li class="g g1" data-rise><picture><source media="(max-width: 600px)" srcset="img/en/m-conversaciones-claro.webp"><img src="img/en/conversaciones-claro-960.webp" srcset="img/en/conversaciones-claro-960.webp 960w, img/en/conversaciones-claro-1600.webp 1600w" sizes="(min-width: 900px) 31vw, (min-width: 600px) 46vw, 92vw" width="960" height="540" loading="lazy" alt="Inbox list grouped into conversations, with a three-message thread open, in the light theme (sample data)."></picture><p class="strip"><b>Conversations</b><span>Light theme</span><span>English</span></p></li>
       <li class="g g2" data-rise><picture><source media="(max-width: 600px)" srcset="img/en/m-lector-oscuro.webp"><img src="img/en/lector-oscuro-960.webp" srcset="img/en/lector-oscuro-960.webp 960w, img/en/lector-oscuro-1600.webp 1600w" sizes="(min-width: 900px) 31vw, (min-width: 600px) 46vw, 92vw" width="960" height="540" loading="lazy" alt="A message open in the reader, with the Inbox list beside it, in the dark theme (sample data)."></picture><p class="strip"><b>Reader</b><span>Dark theme</span><span>English</span></p></li>
       <li class="g g3" data-rise><picture><source media="(max-width: 600px)" srcset="img/en/m-redactar-claro.webp"><img src="img/en/redactar-claro-960.webp" srcset="img/en/redactar-claro-960.webp 960w, img/en/redactar-claro-1600.webp 1600w" sizes="(min-width: 900px) 31vw, (min-width: 600px) 46vw, 92vw" width="960" height="540" loading="lazy" alt="The composer for a new message, with three contacts from the address book suggested after typing “an” in the To field, in the light theme (sample data)."></picture><p class="strip"><b>Compose</b><span>Address book suggestions</span><span>Light theme</span></p></li>
@@ -234,20 +240,44 @@
   </div>
 </section>
 
-<section class="ch ch-faq" id="preguntas" aria-labelledby="t-preguntas">
-  <div class="faq-head"><div class="wrap"><h2 id="t-preguntas" data-rise>Questions</h2></div></div>
-  <dl class="faq">
-    <div class="qa"><dt>How much does it cost?</dt><dd>Nothing. Yuzora Mail is free and you download it from Microsoft Store.</dd></div>
-    <div class="qa"><dt>Does it work with other email services?</dt><dd>No. Yuzora Mail works only with Gmail (one account at a time), and only on Windows: there is no version for other systems or for phones.</dd></div>
-    <div class="qa"><dt>What permissions does it ask Google for?</dt><dd>To know which account is connected, and to read, change and send your mail (gmail.modify). Google also offers a read-only permission (gmail.readonly), but with it Yuzora could not archive messages or mark them as read. The permission it asks for also includes sending; Yuzora only changes or sends something when you ask it to (and saves your drafts to Gmail if you leave that option on), and it never deletes a message for good: the only thing it removes from Gmail is the draft you send or discard.</dd></div>
-    <div class="qa"><dt>Why does Google warn that it is not verified?</dt><dd>Because Google has not verified Yuzora Mail yet (checked on 13 December 2026): when you connect you will see the warning “Google hasn’t verified this app”. Before you decide, you can read <a href="https://support.google.com/cloud/answer/7454865">what that warning means</a> (Google Help) or write to <a href="mailto:yuzoramail@gmail.com">yuzoramail@gmail.com</a>. If you close Google’s page without accepting, no permission is granted.</dd></div>
-    <div class="qa"><dt>Do scheduled messages work with Yuzora closed?</dt><dd>Scheduled sending and snoozing work with Yuzora open or in the Windows tray. If it is closed at that time, a snoozed message comes back when you open it. A scheduled message goes out when you open it if no more than 24 hours have passed; after that it is not sent and stays saved so you can retry.</dd></div>
-    <div class="qa"><dt>How do I erase everything?</dt><dd>In Settings, Account, press “Disconnect”: Yuzora removes the access at Google and erases the messages, drafts and address book from your PC. Your preferences (including the signature) and the encryption key stay. Do it before uninstalling. Your original mail stays in Gmail. If it cannot remove the access (for example, with no connection), it tells you before erasing anything; if you choose to erase anyway, the access stays active at Google until you remove it in <a href="https://myaccount.google.com/permissions">your Google Account permissions</a>.</dd></div>
-    <div class="qa"><dt>Where do I get help?</dt><dd>Write to <a href="mailto:yuzoramail@gmail.com">yuzoramail@gmail.com</a>. Yuzora’s developer answers.</dd></div>
-  </dl>
-</section>
+<section class="ch ch-news" id="novedades" aria-labelledby="t-novedades">
+      <div class="wrap news">
+        <h2 id="t-novedades">What's new</h2>
+        <div>
+          <h3>Version 1.0.50 <span>13 December 2026</span></h3>
+          <ul>
+            <li>A larger, sharper taskbar icon, and now with petals next to the clock.</li>
+            <li>The button that expands the sidebar responds properly again.</li>
+            <li>Read and starred messages catch up after you haven't opened Yuzora for a long time.</li>
+            <li>Fixes for drafts, account disconnection and the cached message count.</li>
+          </ul>
+          <h4>Known limitations</h4>
+          <ul>
+            <li>Gmail and Windows only, one account at a time.</li>
+            <li>Not verified by Google: 100 new accounts at most.</li>
+            <li>Scheduled messages need Yuzora open or in the tray.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-<section class="ch ch-cta" id="descargar" aria-labelledby="t-descargar">
+    <section class="ch ch-faq" id="preguntas" aria-labelledby="t-preguntas">
+      <div class="faq-head"><div class="wrap"><h2 id="t-preguntas">Questions</h2></div></div>
+      <div class="wrap preguntas">
+        <details class="pr"><summary>How much does it cost?</summary><p>Nothing. Yuzora Mail is free and you download it from Microsoft Store.</p></details>
+    <details class="pr"><summary>Does it work with other email services?</summary><p>No. Yuzora Mail works only with Gmail (one account at a time), and only on Windows: there is no version for other systems or for phones.</p></details>
+    <details class="pr"><summary>What permissions does it ask Google for?</summary><p>To know which account is connected, and to read, change and send your mail (gmail.modify). Google also offers a read-only permission (gmail.readonly), but with it Yuzora could not archive messages or mark them as read. The permission it asks for also includes sending; Yuzora only changes or sends something when you ask it to (and saves your drafts to Gmail if you leave that option on), and it never deletes a message for good: the only thing it removes from Gmail is the draft you send or discard.</p></details>
+    <details class="pr" id="google" open><summary>Why does Google warn that it is not verified?</summary><p>Because Google has not verified Yuzora Mail yet (checked on 13 December 2026): when you connect you will see the warning “Google hasn’t verified this app”. Before you decide, you can read <a href="https://support.google.com/cloud/answer/7454865">what that warning means</a> (Google Help) or write to <a href="mailto:yuzoramail@gmail.com">yuzoramail@gmail.com</a>. If you close Google’s page without accepting, no permission is granted.</p></details>
+    <details class="pr"><summary>Do scheduled messages work with Yuzora closed?</summary><p>Scheduled sending and snoozing work with Yuzora open or in the Windows tray. If it is closed at that time, a snoozed message comes back when you open it. A scheduled message goes out when you open it if no more than 24 hours have passed; after that it is not sent and stays saved so you can retry.</p></details>
+    <details class="pr"><summary>How do I erase everything?</summary><p>In Settings, Account, press “Disconnect”: Yuzora removes the access at Google and erases the messages, drafts and address book from your PC. Your preferences (including the signature) and the encryption key stay. Do it before uninstalling. Your original mail stays in Gmail. If it cannot remove the access (for example, with no connection), it tells you before erasing anything; if you choose to erase anyway, the access stays active at Google until you remove it in <a href="https://myaccount.google.com/permissions">your Google Account permissions</a>.</p></details>
+    <details class="pr"><summary>Where do I get help?</summary><p>Write to <a href="mailto:yuzoramail@gmail.com">yuzoramail@gmail.com</a>. Yuzora’s developer answers.</p></details>
+    <details class="pr"><summary>Which Windows does it work on?</summary><p>Windows 10 (version 1903 or later) and Windows 11, on 64-bit PCs.</p></details>
+    <details class="pr"><summary>Where is my mail stored?</summary><p>In Gmail, as always, and in a copy on your PC. The content of that copy is encrypted; the date, folders and identifiers are not.</p></details>
+    <details class="pr"><summary>How is it updated?</summary><p>Microsoft Store does it.</p></details>
+  </div>
+    </section>
+
+    <section class="ch ch-cta" id="descargar" aria-labelledby="t-descargar">
   <div class="wrap cta">
     <h2 id="t-descargar">Yuzora Mail is free for Windows</h2>
     <div class="cta-side">

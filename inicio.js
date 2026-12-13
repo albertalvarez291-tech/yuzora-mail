@@ -11,7 +11,8 @@
     });
   }
   const d = document.createElement('dialog'), img = new Image(), x = document.createElement('button');
-  d.className = 'visor'; d.setAttribute('aria-label', 'Captura ampliada'); x.type = 'button'; x.textContent = 'Cerrar';
+  d.className = 'visor'; const en = document.documentElement.lang === 'en';
+  d.setAttribute('aria-label', en ? 'Enlarged screenshot' : 'Captura ampliada'); x.type = 'button'; x.textContent = en ? 'Close' : 'Cerrar';
   d.append(img, x); document.body.append(d);
   d.addEventListener('click', e => { if (e.target !== img) d.close(); });
   items.forEach(li => {
