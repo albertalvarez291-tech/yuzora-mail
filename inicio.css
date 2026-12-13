@@ -1,0 +1,55 @@
+/* ── Propuesta (maqueta): barra desde el inicio, portada con el logo, menos aire, novedades y galería ampliable ── */
+:root { --gap-sec: clamp(64px, 6.5vw, 96px); --t2: clamp(30px, 3.2vw, 44px); }
+.bar, .js .bar, .js .bar.show { display: flex; position: sticky; top: 0; z-index: 40; height: 60px; align-items: center; gap: 24px;
+  padding-inline: var(--m); transform: none; visibility: visible; background: var(--bg); color: var(--ink); border-bottom: 1px solid var(--line); }
+.nav-pc { margin-inline: auto 0; }
+.menu { display: none; }
+.lang { font-size: var(--t5); white-space: nowrap; }
+.lang a { color: var(--ink-2); }
+.sky, .js .sky { padding-top: 36px; }
+.h-mark { width: 104px; height: auto; }
+.hero-copy h1 { font-size: clamp(40px, 4.4vw, 60px); margin-top: 8px; }
+.claim { font: 600 clamp(22px, 2.2vw, 30px)/1.2 var(--font-d); letter-spacing: -0.02em; margin-top: 10px; }
+.hero-copy .lead { margin-top: 10px; max-width: 52ch; }
+.hero-copy .btn { margin-top: 20px; }
+.compat { margin-top: 10px; font-size: 14px; color: var(--ink-2); }
+.hero-shot { margin-top: 28px; }
+.q { font-size: var(--t2); }
+.name-note .kanji { font-size: var(--t2); }
+.js [data-rise] { transition: opacity .35s var(--ease), transform .4s var(--ease); transition-delay: calc(var(--i, 0) * 30ms); }
+.js [data-rise].in { opacity: 1; transform: none; }
+
+.news { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; align-items: start; }
+.news h3 span { font: 400 15px var(--font); color: var(--ink-2); margin-left: 10px; letter-spacing: 0; }
+.news h4 { margin: 20px 0 0; font-size: 15px; }
+.news ul { margin-top: 10px; padding-left: 18px; }
+.news li { margin-top: 6px; }
+
+.filtros { display: flex; gap: 8px; margin-top: 28px; flex-wrap: wrap; }
+.filtros button { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.filtros button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.filtros + .gallery { margin-top: 20px; }
+.gallery .g.fuera { display: none; }
+.gallery .g img { cursor: zoom-in; }
+.visor { width: min(1400px, 94vw); max-height: 92vh; padding: 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); color: var(--ink); }
+.visor::backdrop { background: rgb(0 0 0 / .7); }
+.visor img { display: block; width: 100%; height: auto; }
+.visor button { position: absolute; top: 8px; right: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; cursor: pointer; }
+
+@media (max-width: 760px) {
+  .nav-pc { display: none; }
+  .menu { display: block; margin-right: auto; }
+  .menu summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+  .menu nav { position: absolute; left: 0; right: 0; top: 60px; display: grid; padding: 8px var(--m) 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .menu nav a { padding: 12px 0; }
+  .sky, .js .sky { padding-top: 24px; }
+  .h-mark { width: 84px; }
+  .news { grid-template-columns: 1fr; }
+}
+
+.preguntas { margin-top: 24px; max-width: 900px; }
+.pr { border-bottom: 1px solid var(--line); scroll-margin-top: 72px; }
+.pr summary { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; font-weight: 600; padding: 8px 0; }
+.pr summary::after { content: '+'; color: var(--ink-2); font-size: 22px; font-weight: 400; }
+.pr[open] summary::after { content: '–'; }
+.pr p { padding-bottom: 18px; max-width: 68ch; color: var(--ink-2); }
