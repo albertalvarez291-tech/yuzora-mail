@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="28 24 208 208" role="img" aria-label="Yuzora Suite"><defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9EEF0"/><stop offset="1" stop-color="#F6FFFF"/></linearGradient><linearGradient id="pb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9A6DC"/><stop offset="1" stop-color="#E05FCB"/></linearGradient></defs>
+<!-- Yuzora Suite: tres hojas en abanico (documento, hoja y agenda) con los dos pétalos de Yuzora Mail, sin placa (elegido por Albert el 14-dic-2026). -->
+<g transform="translate(8 -4)" stroke="#6FCDD3" stroke-width="6">
+<rect transform="rotate(-14 118 214)" x="66" y="62" width="112" height="148" rx="16" fill="#0A5A72"/>
+<rect x="66" y="62" width="112" height="148" rx="16" fill="#2AB0BA"/>
+<g transform="rotate(14 118 214)">
+<rect x="66" y="62" width="112" height="148" rx="16" fill="url(#fl)"/>
+<g class="lines" stroke="#0C7F94" stroke-width="10" stroke-linecap="round" fill="none"><path d="M 90 100 H 152 M 90 126 H 152 M 90 152 H 132"/></g>
+</g>
+</g>
+<path class="petal" d="M 176 86 C 167.5 66.5 178 42 206.5 29 C 213.5 59 199 76 176 86 Z" fill="url(#pb)"/>
+<path class="petal" d="M 181.5 92 C 193.5 75.5 211 74.5 223 80.5 C 214 99 197.5 103 181.5 92 Z" fill="url(#pb)"/>
+</svg>

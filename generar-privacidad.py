@@ -5,20 +5,51 @@ import html, re, pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent
 LEGAL = HERE.parent / 'Yuzora Mail' / 'docs' / 'legal'
+SUITE = HERE.parent / 'Yuzora Suite' / 'docs' / 'legal'
+MAIL = dict(name='Yuzora Mail', legal=LEGAL, logo='img/marca.svg', logo_size='width="40" height="31"', og='img/og-yuzora-mail.jpg', store='https://apps.microsoft.com/detail/9P05PDFFF6HR')
+STE = dict(name='Yuzora Suite', legal=SUITE, logo='img/suite.svg', logo_size='width="36" height="36"', og='img/og-yuzora-mail.jpg', store='https://apps.microsoft.com/detail/9NQZ0ZKC664D')
 
 LANGS = [
-    dict(src='POLITICA-PRIVACIDAD-PUBLICAR.txt', out='privacidad.html', lang='es', locale='es_ES', home='index.html',
+    dict(**MAIL, src='POLITICA-PRIVACIDAD-PUBLICAR.txt', out='privacidad.html', lang='es', locale='es_ES', home='index.html',
          other='privacy.html', other_lang='en', other_name='English',
          title='Política de privacidad', h1='Política de privacidad de Yuzora Mail',
          desc='Política de privacidad de Yuzora Mail, el programa de correo para Windows y Gmail: qué hace con tu cuenta de Google, qué guarda en tu equipo y cómo borrarlo.',
          skip='Saltar al texto', brand='Yuzora Mail, página principal', sections='Secciones', main='Página principal',
          contact='Contacto', download='Descargar', onpage='En esta página', back='Volver a la página principal'),
-    dict(src='PRIVACY-POLICY-EN.txt', out='privacy.html', lang='en', locale='en_US', home='en.html',
+    dict(**MAIL, src='PRIVACY-POLICY-EN.txt', out='privacy.html', lang='en', locale='en_US', home='en.html',
          other='privacidad.html', other_lang='es', other_name='Español',
          title='Privacy policy', h1='Yuzora Mail privacy policy',
          desc='Privacy policy of Yuzora Mail, the email app for Windows and Gmail: what it does with your Google account, what it keeps on your PC and how to erase it.',
          skip='Skip to the text', brand='Yuzora Mail, home page', sections='Sections', main='Home page',
          contact='Contact', download='Download', onpage='On this page', back='Back to the home page'),
+]
+
+# Yuzora Suite: la política y la página principal (mismo formato; Google las pide en el mismo dominio).
+LANGS += [
+    dict(**STE, src='POLITICA-PRIVACIDAD-SUITE-ES.txt', out='privacidad-suite.html', lang='es', locale='es_ES', home='suite.html',
+         other='privacy-suite.html', other_lang='en', other_name='English',
+         title='Política de privacidad', h1='Política de privacidad de Yuzora Suite',
+         desc='Política de privacidad de Yuzora Suite, el programa para Windows con documentos, hojas de cálculo y agenda: qué guarda en tu equipo y qué hace con Google Calendar si lo conectas.',
+         skip='Saltar al texto', brand='Yuzora Suite, página principal', sections='Secciones', main='Página principal',
+         contact='Contacto', download='Descargar', onpage='En esta página', back='Volver a la página principal'),
+    dict(**STE, src='PRIVACY-POLICY-SUITE-EN.txt', out='privacy-suite.html', lang='en', locale='en_US', home='suite-en.html',
+         other='privacidad-suite.html', other_lang='es', other_name='Español',
+         title='Privacy policy', h1='Yuzora Suite privacy policy',
+         desc='Privacy policy of Yuzora Suite, the Windows program with documents, spreadsheets and agenda: what it keeps on your PC and what it does with Google Calendar if you connect it.',
+         skip='Skip to the text', brand='Yuzora Suite, home page', sections='Sections', main='Home page',
+         contact='Contact', download='Download', onpage='On this page', back='Back to the home page'),
+    dict(**STE, src='PAGINA-SUITE-ES.txt', out='suite.html', lang='es', locale='es_ES', home='suite.html',
+         other='suite-en.html', other_lang='en', other_name='English',
+         title='Programa para Windows', h1='Yuzora Suite',
+         desc='Yuzora Suite: documentos, hojas de cálculo y agenda en una sola ventana, en tu equipo. Sin cuenta, sin anuncios y sin telemetría. Sincronización opcional con Google Calendar.',
+         skip='Saltar al texto', brand='Yuzora Suite, página principal', sections='Secciones', main='Página principal',
+         contact='Contacto', download='Descargar', onpage='En esta página', back='Política de privacidad', back_href='privacidad-suite.html'),
+    dict(**STE, src='PAGE-SUITE-EN.txt', out='suite-en.html', lang='en', locale='en_US', home='suite-en.html',
+         other='suite.html', other_lang='es', other_name='Español',
+         title='A Windows program', h1='Yuzora Suite',
+         desc='Yuzora Suite: documents, spreadsheets and agenda in one window, on your own PC. No account, no ads and no telemetry. Optional Google Calendar sync.',
+         skip='Skip to the text', brand='Yuzora Suite, home page', sections='Sections', main='Home page',
+         contact='Contact', download='Download', onpage='On this page', back='Privacy policy', back_href='privacy-suite.html'),
 ]
 
 def link(s):
@@ -28,7 +59,7 @@ def link(s):
 
 def title_case(s):
     s = s[:1] + s[1:].lower()
-    for w in ('Yuzora', 'Google', 'Gmail'):
+    for w in ('Yuzora', 'Google', 'Gmail', 'Calendar', 'Suite'):
         s = re.sub(rf'\b{w.lower()}\b', w, s)
     return s
 
@@ -37,7 +68,7 @@ WORD = ('<symbol id="yz-word" viewBox="-3 -3 278 46"><defs><clipPath id="W1c0"><
 STORE = 'https://apps.microsoft.com/detail/9P05PDFFF6HR'
 
 def generate(L):
-    lines = (LEGAL / L['src']).read_text(encoding='utf-8').splitlines()
+    lines = (L['legal'] / L['src']).read_text(encoding='utf-8').splitlines()
     meta = lines[1].strip()
     body, toc, in_list, in_summary = [], [], False, False
 
@@ -68,7 +99,7 @@ def generate(L):
             body.append(f'<li>{link(html.escape(s[2:] if s.startswith("- ") else s, quote=False))}</li>')
         else:
             close_list()
-            lang = ' lang="en"' if s.startswith("Yuzora Mail's use") else ''
+            lang = ' lang="en"' if s.startswith(L['name'] + "'s use") else ''
             body.append(f'<p{lang}>{link(html.escape(s, quote=False))}</p>')
     close_list()
     if in_summary:
@@ -81,14 +112,14 @@ def generate(L):
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{L['title']} · Yuzora Mail</title>
+<title>{L['title']} · {L['name']}</title>
 <meta name="description" content="{L['desc']}">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="{L['locale']}">
-<meta property="og:site_name" content="Yuzora Mail">
-<meta property="og:title" content="{L['title']} · Yuzora Mail">
-<meta property="og:image" content="https://albertalvarez291-tech.github.io/yuzora-mail/img/og-yuzora-mail.jpg">
+<meta property="og:site_name" content="{L['name']}">
+<meta property="og:title" content="{L['title']} · {L['name']}">
+<meta property="og:image" content="https://albertalvarez291-tech.github.io/yuzora-mail/{L['og']}">
 <meta property="og:url" content="https://albertalvarez291-tech.github.io/yuzora-mail/{L['out']}">
 <link rel="alternate" hreflang="{L['other_lang']}" href="https://albertalvarez291-tech.github.io/yuzora-mail/{L['other']}">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
@@ -101,14 +132,14 @@ def generate(L):
 <a class="skip" href="#texto">{L['skip']}</a>
 <header class="doc-top">
   <a class="brand" href="{L['home']}" aria-label="{L['brand']}">
-    <img src="img/marca.svg" alt="" width="40" height="31">
+    <img src="{L['logo']}" alt="" {L['logo_size']}>
     <svg class="word" aria-hidden="true"><use href="#yz-word"/></svg>
   </a>
   <nav aria-label="{L['sections']}">
     <a href="{L['home']}" class="hide-s">{L['main']}</a>
     <a href="{L['other']}" hreflang="{L['other_lang']}" lang="{L['other_lang']}">{L['other_name']}</a>
     <a href="mailto:yuzoramail@gmail.com" class="hide-s">{L['contact']}</a>
-    <a class="btn btn-sm" href="{STORE}">{L['download']}</a>
+    <a class="btn btn-sm" href="{L['store']}">{L['download']}</a>
   </nav>
 </header>
 <main>
@@ -129,8 +160,8 @@ def generate(L):
   </div>
 </main>
 <footer class="doc-foot">
-  <p>Yuzora Mail · Albert Álvarez · <a href="mailto:yuzoramail@gmail.com">yuzoramail@gmail.com</a></p>
-  <p><a href="{L['home']}">{L['back']}</a></p>
+  <p>{L['name']} · Albert Álvarez · <a href="mailto:yuzoramail@gmail.com">yuzoramail@gmail.com</a></p>
+  <p><a href="{L.get('back_href', L['home'])}">{L['back']}</a></p>
 </footer>
 </body>
 </html>
