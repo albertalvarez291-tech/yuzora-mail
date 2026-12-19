@@ -53,3 +53,5 @@
 .pr summary::after { content: '+'; color: var(--ink-2); font-size: 22px; font-weight: 400; }
 .pr[open] summary::after { content: '–'; }
 .pr p { padding-bottom: 18px; max-width: 68ch; color: var(--ink-2); }
+
+.back-yz { font-weight: 600; color: var(--ink); white-space: nowrap; }

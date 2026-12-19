@@ -10,7 +10,7 @@ MAIL = dict(name='Yuzora Mail', legal=LEGAL, logo='img/marca.svg', logo_size='wi
 STE = dict(name='Yuzora Suite', legal=SUITE, logo='img/suite.svg', logo_size='width="36" height="36"', og='img/og-yuzora-mail.jpg', store='https://apps.microsoft.com/detail/9NQZ0ZKC664D')
 
 LANGS = [
-    dict(**MAIL, src='POLITICA-PRIVACIDAD-PUBLICAR.txt', out='privacidad.html', lang='es', locale='es_ES', home='index.html',
+    dict(**MAIL, src='POLITICA-PRIVACIDAD-PUBLICAR.txt', out='privacidad.html', lang='es', locale='es_ES', home='mail.html',
          other='privacy.html', other_lang='en', other_name='English',
          title='Política de privacidad', h1='Política de privacidad de Yuzora Mail',
          desc='Política de privacidad de Yuzora Mail, el programa de correo para Windows y Gmail: qué hace con tu cuenta de Google, qué guarda en tu equipo y cómo borrarlo.',
