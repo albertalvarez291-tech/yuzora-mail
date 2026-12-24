@@ -38,7 +38,7 @@
 <main>
   <div class="doc-head">
     <h1>Yuzora Suite privacy policy</h1>
-    <p class="meta">Last updated: 19 December 2026. Text version: 1.</p>
+    <p class="meta">Last updated: 24 December 2026. Text version: 2.</p>
   </div>
   <div class="doc-body">
     <nav class="toc" aria-labelledby="t-indice">
@@ -64,7 +64,7 @@
 <p>1. Yuzora Suite is a Windows program with documents, spreadsheets and an agenda. It has no servers and no accounts of its own.</p>
 <p>2. Your documents and spreadsheets are opened and saved on your PC. Your agenda is stored on your PC, encrypted, with the key in Windows Credential Manager.</p>
 <p>3. I, the developer, receive neither your documents nor your agenda nor your Google data. There is no analytics, advertising, trackers or artificial intelligence.</p>
-<p>4. Connecting your Google Calendar account is optional. Without it, the program does not use the Internet.</p>
+<p>4. Connecting your Google Calendar account is optional. Without it, the program does not connect to the Internet by itself.</p>
 <p>5. Contact: <a href="mailto:yuzoramail@gmail.com">yuzoramail@gmail.com</a></p>
 </div>
 <h2 id="apartado-1">1. Who is who</h2>
@@ -76,30 +76,31 @@
 <li>See the list of your Google calendars (calendar.calendarlist.readonly): so that you can choose which ones to sync.</li>
 <li>View and edit events on your calendars (calendar.events): to download to your agenda the events of the calendars you choose and to upload to Google the changes you make to them (creating, editing and deleting events). No access to other data in your account is requested.</li>
 </ul>
-<p>For each event the title, dates, location, notes, recurrence and reminders are synced. The attendees you type into the program and the files you link are not sent to Google, and invitations are never sent. Only the calendars you choose are synced. This data is used only to show you and keep your agenda up to date inside the program: it is not used for advertising, for training models, or for any other purpose.</p>
+<p>For each event the title, dates, location, notes, recurrence and reminders are synced. The attendees you type into the program and the files you link are not sent to Google, and invitations are never sent. If a Google event includes attendees, they are downloaded with it and stored, encrypted, in your agenda. Only the calendars you choose are synced. This data is used only to show you and keep your agenda up to date inside the program: it is not used for advertising, for training models, or for any other purpose.</p>
+<p>Notice: the Google connection is currently in testing. It only works with Google accounts that I have authorised as testers, and the permission must be renewed every 7 days. The rest of the program works without Google.</p>
 <h2 id="apartado-3">3. What data it stores and where</h2>
 <p>Everything is stored on your computer:</p>
 <ul>
-<li>Your documents and spreadsheets, where you choose to save them, plus a backup of the original before it is first saved over.</li>
-<li>Recovery copies while you work, the list of recent files, your templates and your settings.</li>
+<li>Your documents and spreadsheets, where you choose to save them. Before saving over a file for the first time in each session, the program keeps a copy of the original in its data folder (one per file, unencrypted and without expiry; it is deleted when you uninstall the program, and the program has no button to delete it).</li>
+<li>While you work, recovery copies of what you have not yet saved (unencrypted; deleted when you save or discard, or offered to you if the program closed abruptly), the list of recent files, your templates, the words you add to the dictionary, the path of the "master" workbook if you set one, and your settings (including the name you sign comments with).</li>
 <li>Your calendars, events and tasks, encrypted. The encryption key is in Windows Credential Manager.</li>
 <li>If you connect Google, the permission Google grants you (the token), also in Windows Credential Manager. Downloaded events are stored encrypted in your local agenda.</li>
-<li>If you already use Yuzora Calendar and ask for it, Yuzora Suite copies its data to its own, without changing anything in Calendar.</li>
+<li>If you already use Yuzora Calendar (another program of mine, installed separately) and ask for it, Yuzora Suite copies its data to its own, without changing anything in Calendar and, if it had a Google session, reuses it.</li>
 </ul>
 <p>Reminders are shown by Windows on your computer.</p>
 <h2 id="apartado-4">4. How long it keeps them</h2>
-<p>Until you delete them or uninstall the program. To stop syncing, press "Disconnect" in Settings: the permission is revoked at Google (if there is a connection), the token is deleted from your computer, and the calendars stay as local ones with everything they had. Disconnecting does not delete anything at Google. You can also withdraw the permission from your Google account (<a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>). Uninstalling the program deletes its application data; the documents you saved are yours and stay.</p>
+<p>Until you delete them or uninstall the program. To stop syncing, press "Disconnect" in Settings: the permission is revoked at Google (if there is a connection), the token is deleted from your computer, and the calendars stay as local ones with everything they had. Disconnecting does not delete anything at Google. You can also withdraw the permission from your Google account (<a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>). Uninstalling the program (in the version installed from Microsoft Store) makes Windows delete its data folder (copies of originals, recovery copies, settings, templates, the encrypted agenda); the documents you saved are yours and stay. The agenda's encryption key and, if you connected Google, its permission are stored separately in Windows Credential Manager, and uninstalling does not delete them: press "Disconnect" in Settings before uninstalling, or delete them in Credential Manager (entries "yuzora-suite/data-key" and "yuzora-suite/google").</p>
 <h2 id="apartado-5">5. Who it is shared with</h2>
-<p>Nobody. Yuzora Suite does not send your data to any server of mine or of third parties. Without a connected Google account the program does not use the Internet (an event link only opens in your browser if you confirm it). With one, it talks only to Google. Microsoft Store, where the program is downloaded from, gives developers aggregate data (downloads, errors); it does not include your documents or your agenda.</p>
+<p>Nobody, except Google if you connect your account. In that case Yuzora Suite sends Google the changes you make to the events of the calendars you choose and receives those events from Google. Google (Google LLC) processes that data on its own account, may do so in the United States and other countries, and is governed by its own policy (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>); I take no part in it. Yuzora Suite does not send your data to any server of mine or to other third parties. Without a connected Google account the program does not connect to the Internet by itself (an event link only opens in your browser if you confirm it). Windows and WebView2, the Microsoft component that displays the program window, may communicate with Microsoft under their own settings; that is outside the program. Microsoft Store, where the program is downloaded from, gives developers aggregate data (downloads, errors); it does not include your documents or your agenda.</p>
 <h2 id="apartado-6">6. Limited use of Google data</h2>
 <p lang="en">Yuzora Suite's use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.</p>
 <p>In particular: Google data is used only to offer you the sync of your agenda; it is not transferred to anyone; it is not used for advertising; and no human, including me, reads it: it is processed only by the program on your computer.</p>
 <h2 id="apartado-7">7. Your rights</h2>
-<p>Your data is on your computer: you can see it, correct it and delete it from the program itself or by uninstalling it. You can withdraw the Google permission whenever you like (section 4). For the messages you write to me, you can ask for access, rectification or erasure by writing to <a href="mailto:yuzoramail@gmail.com">yuzoramail@gmail.com</a>; I keep them only as long as needed to answer you.</p>
+<p>Your data is on your computer: you can see it, correct it and delete it from the program itself or by uninstalling it (the agenda key and the Google permission are removed as explained in section 4). You can withdraw the Google permission whenever you like (section 4). For the messages you write to me: I use your message and address only to reply to you (legal basis: your request and my legitimate interest in answering it, Art. 6(1)(b) and (f) GDPR), I do not pass them on to anyone, and I delete them at most 12 months after resolving your enquiry. You may ask me for access, rectification, erasure, objection, restriction and portability by writing to <a href="mailto:yuzoramail@gmail.com">yuzoramail@gmail.com</a>, and you have the right to lodge a complaint with the Spanish Data Protection Agency (www.aepd.es).</p>
 <h2 id="apartado-8">8. Children</h2>
 <p>Yuzora Suite is not aimed at children under 14 and collects data from nobody: the Google account is the user’s (Google sets its own minimum ages).</p>
 <h2 id="apartado-9">9. Security</h2>
-<p>The agenda and the encryption key are stored as explained in section 3; the token is in the Windows credential store; communication with Google is encrypted (TLS). No system is infallible.</p>
+<p>The agenda and the encryption key are stored as explained in section 3; the token is in the Windows credential store; communication with Google is encrypted (TLS). Only the agenda and its copies are encrypted; documents, spreadsheets and their recovery and original copies are stored unencrypted, like any file of yours. Encryption protects against someone copying the agenda files, not against someone using your Windows session. No system is infallible.</p>
 <h2 id="apartado-10">10. Changes</h2>
 <p>If what Yuzora Suite does with data changes, I will update this text and the date above before releasing the version that changes it. I keep previous versions of the text.</p>
 <h2 id="apartado-11">11. This website</h2>
