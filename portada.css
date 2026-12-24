@@ -30,6 +30,7 @@ body.portal { background: var(--paper); color: var(--paper-ink); }
 .pact { margin-top: auto; padding-top: 16px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
 .pact .btn { min-height: 44px; padding: 0 20px; font-size: var(--t5); }
 .pact .more { color: var(--accent); font-weight: 600; }
+.pact .btn.soon.soon { background: var(--ui-soft); color: var(--ui-2); border: 1px solid var(--line); box-shadow: none; cursor: default; } /* gana a `.btn.btn.btn` de estilo.css */
 .pfoot { padding: 28px var(--m) 44px; text-align: center; color: var(--ink-2); font-size: 14px; border-top: 1px solid var(--line); background: var(--bg); }
 .pfoot p { margin: 0 0 6px; }
 .pfoot a { color: inherit; text-decoration: underline; }

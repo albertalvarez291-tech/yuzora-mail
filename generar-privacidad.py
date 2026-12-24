@@ -7,7 +7,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 LEGAL = HERE.parent / 'Yuzora Mail' / 'docs' / 'legal'
 SUITE = HERE.parent / 'Yuzora Suite' / 'docs' / 'legal'
 MAIL = dict(name='Yuzora Mail', legal=LEGAL, logo='img/marca.svg', logo_size='width="40" height="31"', og='img/og-yuzora-mail.jpg', store='https://apps.microsoft.com/detail/9P05PDFFF6HR')
-STE = dict(name='Yuzora Suite', legal=SUITE, logo='img/suite.svg', logo_size='width="36" height="36"', og='img/og-yuzora-mail.jpg', store='https://apps.microsoft.com/detail/9NQZ0ZKC664D')
+STE = dict(name='Yuzora Suite', legal=SUITE, logo='img/suite.svg', logo_size='width="36" height="36"', og='img/og-yuzora-mail.jpg', store=None)  # público privado: sin botón de descarga hasta que haya ficha pública
 
 LANGS = [
     dict(**MAIL, src='POLITICA-PRIVACIDAD-PUBLICAR.txt', out='privacidad.html', lang='es', locale='es_ES', home='mail.html',
@@ -139,7 +139,7 @@ def generate(L):
     <a href="{L['home']}" class="hide-s">{L['main']}</a>
     <a href="{L['other']}" hreflang="{L['other_lang']}" lang="{L['other_lang']}">{L['other_name']}</a>
     <a href="mailto:yuzoramail@gmail.com" class="hide-s">{L['contact']}</a>
-    <a class="btn btn-sm" href="{L['store']}">{L['download']}</a>
+    {f'<a class="btn btn-sm" href="{L["store"]}">{L["download"]}</a>' if L['store'] else ''}
   </nav>
 </header>
 <main>
