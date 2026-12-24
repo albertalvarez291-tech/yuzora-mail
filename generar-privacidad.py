@@ -6,6 +6,7 @@ import html, re, pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 LEGAL = HERE.parent / 'Yuzora Mail' / 'docs' / 'legal'
 SUITE = HERE.parent / 'Yuzora Suite' / 'docs' / 'legal'
+READ = HERE.parent / 'Yuzora Read' / 'docs' / 'legal'
 MAIL = dict(name='Yuzora Mail', legal=LEGAL, logo='img/marca.svg', logo_size='width="40" height="31"', og='img/og-yuzora-mail.jpg', store='https://apps.microsoft.com/detail/9P05PDFFF6HR')
 STE = dict(name='Yuzora Suite', legal=SUITE, logo='img/suite.svg', logo_size='width="36" height="36"', og='img/og-yuzora-mail.jpg', store=None)  # público privado: sin botón de descarga hasta que haya ficha pública
 
@@ -52,6 +53,23 @@ LANGS += [
          contact='Contact', download='Download', onpage='On this page', back='Privacy policy', back_href='privacy-suite.html'),
 ]
 
+# Yuzora Read: solo la política (read.html y read-en.html se escriben a mano).
+RD = dict(name='Yuzora Read', legal=READ, logo='img/read.svg', logo_size='width="36" height="36"', og='img/og-yuzora-mail.jpg', store=None)
+LANGS += [
+    dict(**RD, src='POLITICA-PRIVACIDAD-READ-ES.txt', out='privacidad-read.html', lang='es', locale='es_ES', home='read.html',
+         other='privacy-read.html', other_lang='en', other_name='English',
+         title='Política de privacidad', h1='Política de privacidad de Yuzora Read',
+         desc='Política de privacidad de Yuzora Read, el programa para Windows para leer y anotar PDF y libros electrónicos: qué guarda en tu equipo y cómo borrarlo.',
+         skip='Saltar al texto', brand='Yuzora Read, página principal', sections='Secciones', main='Página principal',
+         contact='Contacto', download='Descargar', onpage='En esta página', back='Volver a la página principal'),
+    dict(**RD, src='PRIVACY-POLICY-READ-EN.txt', out='privacy-read.html', lang='en', locale='en_US', home='read-en.html',
+         other='privacidad-read.html', other_lang='es', other_name='Español',
+         title='Privacy policy', h1='Yuzora Read privacy policy',
+         desc='Privacy policy of Yuzora Read, the Windows program to read and annotate PDF files and e-books: what it keeps on your PC and how to erase it.',
+         skip='Skip to the text', brand='Yuzora Read, home page', sections='Sections', main='Home page',
+         contact='Contact', download='Download', onpage='On this page', back='Back to the home page'),
+]
+
 def link(s):
     s = re.sub(r'([\w.+-]+@[\w-]+(?:\.[\w-]+)+)', r'<a href="mailto:\1">\1</a>', s)
     # el punto o la coma que cierran la frase no forman parte de la dirección
@@ -59,7 +77,7 @@ def link(s):
 
 def title_case(s):
     s = s[:1] + s[1:].lower()
-    for w in ('Yuzora', 'Google', 'Gmail', 'Calendar', 'Suite'):
+    for w in ('Yuzora', 'Google', 'Gmail', 'Calendar', 'Suite', 'Read'):
         s = re.sub(rf'\b{w.lower()}\b', w, s)
     return s
 
