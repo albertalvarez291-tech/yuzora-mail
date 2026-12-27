@@ -8,8 +8,8 @@
 <title>Yuzora · programs for Windows</title>
 <meta name="description" content="Yuzora: simple programs for Windows made by one person. Yuzora Mail (email for Gmail), Yuzora Suite (documents, spreadsheets and agenda) and Yuzora Read (PDF and books), on Microsoft Store.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0B1215" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7FAFA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#051A22" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Yuzora">
@@ -25,47 +25,75 @@
 <link rel="icon" href="img/favicon-yuzora.svg" type="image/svg+xml">
 <link rel="icon" href="img/favicon-yuzora-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-yuzora.png">
-<link rel="stylesheet" href="estilo.css">
-<link rel="stylesheet" href="portada.css">
-<script src="portada.js" defer></script>
+<link rel="stylesheet" href="sitio.css">
 </head>
-<body class="portal">
-<svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
-  <symbol id="yz-word" viewBox="-3 -3 278 46"><defs><clipPath id="W1c0"><rect x="-3.6" y="0" width="41.2" height="40"/></clipPath><clipPath id="W1c1"><rect x="-4.8" y="-1.2" width="40.6" height="42.4"/></clipPath><clipPath id="W1c2"><rect x="-3.6" y="0" width="37.2" height="40"/></clipPath><clipPath id="W1c3"><rect x="-4.8" y="-1.2" width="49.6" height="42.4"/></clipPath><clipPath id="W1c4"><rect x="-3.6" y="0" width="38.2" height="40"/></clipPath><clipPath id="W1c5"><rect x="-3.6" y="0" width="43.2" height="40"/></clipPath></defs><g clip-path="url(#W1c0)"><path d="M-2 -4L17 21L36 -4M17 21V44" fill="none" stroke="currentColor" stroke-width="3.6"/></g><g transform="translate(46 0)" clip-path="url(#W1c1)"><path d="M2 -4V24.5A13.5 13.5 0 0 0 29 24.5V-4" fill="none" stroke="currentColor" stroke-width="3.6"/></g><g transform="translate(92 0)" clip-path="url(#W1c2)"><path d="M-4 2H30L0 38H34" fill="none" stroke="currentColor" stroke-width="3.6"/></g><g transform="translate(137 0)" clip-path="url(#W1c3)"><path d="M38.6 20A18.6 18.6 0 1 1 1.4 20A18.6 18.6 0 1 1 38.6 20" fill="none" stroke="currentColor" stroke-width="3.6"/></g><g transform="translate(192 0)" clip-path="url(#W1c4)"><path d="M2 44V2H17A10 10 0 0 1 17 22H2M15 22L31 44" fill="none" stroke="currentColor" stroke-width="3.6"/></g><g transform="translate(236 0)" clip-path="url(#W1c5)"><path d="M-1 44L18 2L37 44M7.5 29H28.5" fill="none" stroke="currentColor" stroke-width="3.6"/></g></symbol>
-</svg>
-<a class="skip" href="#programas">Skip to the content</a>
-<header class="ptop">
-  <a class="brand" href="index-en.html" aria-label="Yuzora"><svg class="word" aria-hidden="true"><use href="#yz-word"/></svg></a>
-  <nav aria-label="Programs"><a href="#programas" aria-current="true">Programs</a><a class="hide-s" href="mailto:yuzoramail@gmail.com">Contact</a>
-    <p class="lang"><b aria-current="true">EN</b> · <a href="index.html" hreflang="es" lang="es">ES</a></p></nav>
-</header>
+<body>
+<svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false"><symbol id="yz-word" viewBox="-3 -3 278 46"><defs><clipPath id="W1c0"><rect x="-3.6" y="0" width="41.2" height="40"/></clipPath><clipPath id="W1c1"><rect x="-4.8" y="-1.2" width="40.6" height="42.4"/></clipPath><clipPath id="W1c2"><rect x="-3.6" y="0" width="37.2" height="40"/></clipPath><clipPath id="W1c3"><rect x="-4.8" y="-1.2" width="49.6" height="42.4"/></clipPath><clipPath id="W1c4"><rect x="-3.6" y="0" width="38.2" height="40"/></clipPath><clipPath id="W1c5"><rect x="-3.6" y="0" width="43.2" height="40"/></clipPath></defs><g clip-path="url(#W1c0)"><path d="M-2 -4L17 21L36 -4M17 21V44" fill="none" stroke="currentColor" stroke-width="3.6"/></g><g transform="translate(46 0)" clip-path="url(#W1c1)"><path d="M2 -4V24.5A13.5 13.5 0 0 0 29 24.5V-4" fill="none" stroke="currentColor" stroke-width="3.6"/></g><g transform="translate(92 0)" clip-path="url(#W1c2)"><path d="M-4 2H30L0 38H34" fill="none" stroke="currentColor" stroke-width="3.6"/></g><g transform="translate(137 0)" clip-path="url(#W1c3)"><path d="M38.6 20A18.6 18.6 0 1 1 1.4 20A18.6 18.6 0 1 1 38.6 20" fill="none" stroke="currentColor" stroke-width="3.6"/></g><g transform="translate(192 0)" clip-path="url(#W1c4)"><path d="M2 44V2H17A10 10 0 0 1 17 22H2M15 22L31 44" fill="none" stroke="currentColor" stroke-width="3.6"/></g><g transform="translate(236 0)" clip-path="url(#W1c5)"><path d="M-1 44L18 2L37 44M7.5 29H28.5" fill="none" stroke="currentColor" stroke-width="3.6"/></g></symbol></svg>
+<a class="skip" href="#contenido">Skip to the content</a>
+<header class="top"><div class="wrap">
+<div class="row">
+<a class="brand" href="index-en.html" aria-label="Yuzora"><svg class="word" aria-hidden="true"><use href="#yz-word"/></svg></a>
+<div class="right"><a class="hide-s" href="mailto:yuzoramail@gmail.com">Contact</a><span class="lang"><a href="index.html" hreflang="es" lang="es" title="Español">ES</a> · <b aria-current="true">EN</b></span></div>
+</div>
+<nav class="tabs" aria-label="Programs">
+<a class="tab" href="index-en.html" aria-current="page">Overview</a>
+<a class="tab" href="en.html"><img src="img/marca.svg" alt="" width="20" height="20"><span><span class="yz">Yuzora </span>Mail</span></a>
+<a class="tab" href="suite-en.html"><img src="img/suite.svg" alt="" width="20" height="20"><span><span class="yz">Yuzora </span>Suite</span></a>
+<a class="tab" href="read-en.html"><img src="img/read.svg" alt="" width="20" height="20"><span><span class="yz">Yuzora </span>Read</span></a>
+</nav>
+</div></header>
 <main id="contenido">
-<section class="phero" aria-labelledby="t-yz">
-  <h1 id="t-yz" class="sr-only">Yuzora</h1>
-  <svg class="word" aria-hidden="true"><use href="#yz-word"/></svg>
-  <p class="claim">Simple programs for Windows.</p>
-  <p class="lead">Made by one person. Download them from Microsoft Store; they keep your data on your own PC.</p>
-</section>
-<section class="pgrid" id="programas" aria-label="Programs">
-<article class="pcard"><div class="pshot"><img src="img/mail-ventana.webp" alt="" loading="lazy" width="900" height="563"></div><div class="pbody">
-<div class="pid"><img src="img/marca.svg" alt="" width="44" height="34"><h2>Yuzora Mail</h2></div><p class="ptag">Your email, on your desktop.</p><p>Gmail on Windows, with no servers in between. Messages are kept encrypted on your PC.</p>
-<ul><li>Your email goes only to Google</li><li>Content encrypted on your PC</li><li>No analytics, no ads</li></ul>
-<div class="pact"><a class="btn" href="https://apps.microsoft.com/detail/9P05PDFFF6HR">Download from Microsoft Store</a><a class="more" href="en.html">Learn more</a></div></div></article>
-<article class="pcard"><div class="pshot"><img src="img/suite-ventana.webp" alt="" loading="lazy" width="900" height="563"></div><div class="pbody">
-<div class="pid"><img src="img/suite.svg" alt="" width="44" height="44"><h2>Yuzora Suite</h2></div><p class="ptag">Documents, sheets and agenda.</p><p>Write, calculate and plan in one window. Opens and saves Word, Excel and OpenDocument.</p>
-<ul><li>Spell check in Spanish, English and Catalan</li><li>Charts, filters and formulas</li><li>Agenda with optional Google Calendar</li></ul>
-<div class="pact"><span class="btn soon">In private testing</span><a class="more" href="suite-en.html">Learn more</a></div></div></article>
-<article class="pcard"><div class="pshot"><img src="img/read-ventana.webp" alt="" loading="lazy" width="900" height="563"></div><div class="pbody">
-<div class="pid"><img src="img/read.svg" alt="" width="44" height="44"><h2>Yuzora Read</h2></div><p class="ptag">PDFs and books, no noise.</p><p>Read, annotate, fill in and sign PDFs; open EPUB, comics and more. All on your PC.</p>
-<ul><li>Annotate, forms and signing</li><li>Organize pages and merge PDFs</li><li>EPUB, CBZ, FB2 and MOBI</li></ul>
-<div class="pact"><a class="btn" href="https://apps.microsoft.com/detail/9P5MK697DD3Q">Download from Microsoft Store</a><a class="more" href="read-en.html">Learn more</a></div></div></article>
-</section>
+<div class="sky"><section class="wrap hero">
+<h1>Simple programs for Windows.</h1>
+<p class="lead">Made by one person. Download them from Microsoft Store; they keep your data on your own PC.</p>
+<ul class="facts"><li>No Yuzora account</li><li>No servers of its own</li><li>No ads or analytics</li></ul>
+</section></div>
+<div class="wrap" id="programas">
+<article class="item" aria-labelledby="t-mail">
+<div class="txt">
+<p class="id"><img src="img/marca.svg" alt="" width="44" height="34">Yuzora Mail</p>
+<h2 id="t-mail">Your email, on your desktop.</h2>
+<p>Gmail on Windows, with no servers in between. Messages are kept encrypted on your PC.</p>
+<ul class="list"><li>Your email goes only to Google</li><li>Content encrypted on your PC</li><li>No analytics, no ads</li></ul>
+<a class="more" href="en.html">Discover Yuzora Mail →</a>
+</div>
+<picture class="shot">
+<source media="(prefers-color-scheme: dark)" srcset="img/en/lector-oscuro-1600.webp 1600w, img/en/lector-oscuro-960.webp 960w" sizes="(min-width: 1120px) 542px, (min-width: 861px) 50vw, 92vw">
+<img src="img/en/conversaciones-claro-960.webp" srcset="img/en/conversaciones-claro-1600.webp 1600w, img/en/conversaciones-claro-960.webp 960w" sizes="(min-width: 1120px) 542px, (min-width: 861px) 50vw, 92vw" width="1600" height="900" loading="lazy" alt="The Yuzora Mail window: on the left, the folder menu and the Inbox list grouped by day; on the right, an open message with its action bar (sample data).">
+</picture>
+</article>
+<article class="item" aria-labelledby="t-suite">
+<div class="txt">
+<p class="id"><img src="img/suite.svg" alt="" width="44" height="44">Yuzora Suite</p>
+<h2 id="t-suite">Documents, sheets and agenda.</h2>
+<p>Write, calculate and plan in one window. Opens and saves Word, Excel and OpenDocument.</p>
+<ul class="list"><li>Spell check in Spanish, English and Catalan</li><li>Charts, filters and formulas</li><li>Agenda with optional Google Calendar</li></ul>
+<a class="more" href="suite-en.html">Discover Yuzora Suite →</a>
+</div>
+<picture class="shot">
+<source media="(prefers-color-scheme: dark)" srcset="img/suite-documento-oscuro.webp">
+<img src="img/suite-documento-claro.webp" width="1280" height="860" loading="lazy" alt="The Yuzora Suite window with a text document open (sample data).">
+</picture>
+</article>
+<article class="item" aria-labelledby="t-read">
+<div class="txt">
+<p class="id"><img src="img/read.svg" alt="" width="44" height="44">Yuzora Read</p>
+<h2 id="t-read">PDFs and books, no noise.</h2>
+<p>Read, annotate, fill in and sign PDFs; open EPUB, comics and more. All on your PC.</p>
+<ul class="list"><li>Annotate, forms and signing</li><li>Organize pages and merge PDFs</li><li>EPUB, CBZ, FB2 and MOBI</li></ul>
+<a class="more" href="read-en.html">Discover Yuzora Read →</a>
+</div>
+<picture class="shot">
+<source media="(prefers-color-scheme: dark)" srcset="img/read-lector-oscuro-1600.webp 1600w, img/read-lector-oscuro-960.webp 960w" sizes="(min-width: 1120px) 542px, (min-width: 861px) 50vw, 92vw">
+<img src="img/read-lector-claro-960.webp" srcset="img/read-lector-claro-1600.webp 1600w, img/read-lector-claro-960.webp 960w" sizes="(min-width: 1120px) 542px, (min-width: 861px) 50vw, 92vw" width="1600" height="900" loading="lazy" alt="The Yuzora Read window with a PDF open and its page thumbnails (sample data).">
+</picture>
+</article>
+</div>
 </main>
-<footer class="pfoot">
-<p>Yuzora · Albert Álvarez · <a href="mailto:yuzoramail@gmail.com">yuzoramail@gmail.com</a> · Privacy: <a href="privacy.html">Yuzora Mail policy</a>, <a href="privacy-suite.html">Yuzora Suite policy</a></p>
-<p>Windows 10 (1903 or later) and Windows 11 · 64-bit</p>
+<footer class="wrap foot">
+<p>Yuzora · Albert Álvarez · <a href="mailto:yuzoramail@gmail.com">yuzoramail@gmail.com</a></p>
+<p>Privacy: <a href="privacy.html">Yuzora Mail policy</a> · <a href="privacy-suite.html">Yuzora Suite policy</a> · <a href="privacy-read.html">Yuzora Read policy</a></p>
 <p>Gmail and Google are trademarks of Google LLC. Windows and Microsoft Store are trademarks of Microsoft. Yuzora is not affiliated with or endorsed by Google or Microsoft.</p>
 </footer>
-<svg class="petal" id="petal" viewBox="384 76 78 118" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBC4DC"/><stop offset="1" stop-color="#F08FBC"/></linearGradient></defs><path fill="url(#pg)" d="M393 192C376 153 397 104 454 78C468 138 439 172 393 192Z"/></svg>
 </body>
 </html>

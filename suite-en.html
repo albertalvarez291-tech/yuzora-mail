@@ -8,6 +8,8 @@
 <title>A Windows program · Yuzora Suite</title>
 <meta name="description" content="Yuzora Suite: documents, spreadsheets and agenda in one window, on your own PC. No account, no ads and no telemetry. Optional Google Calendar sync.">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7FAFA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#051A22" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Yuzora Suite">
@@ -18,63 +20,62 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="sitio.css">
 </head>
-<body class="doc">
+<body>
 <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false"><symbol id="yz-word" viewBox="-3 -3 278 46"><defs><clipPath id="W1c0"><rect x="-3.6" y="0" width="41.2" height="40"/></clipPath><clipPath id="W1c1"><rect x="-4.8" y="-1.2" width="40.6" height="42.4"/></clipPath><clipPath id="W1c2"><rect x="-3.6" y="0" width="37.2" height="40"/></clipPath><clipPath id="W1c3"><rect x="-4.8" y="-1.2" width="49.6" height="42.4"/></clipPath><clipPath id="W1c4"><rect x="-3.6" y="0" width="38.2" height="40"/></clipPath><clipPath id="W1c5"><rect x="-3.6" y="0" width="43.2" height="40"/></clipPath></defs><g clip-path="url(#W1c0)"><path d="M-2 -4L17 21L36 -4M17 21V44" fill="none" stroke="currentColor" stroke-width="3.6"/></g><g transform="translate(46 0)" clip-path="url(#W1c1)"><path d="M2 -4V24.5A13.5 13.5 0 0 0 29 24.5V-4" fill="none" stroke="currentColor" stroke-width="3.6"/></g><g transform="translate(92 0)" clip-path="url(#W1c2)"><path d="M-4 2H30L0 38H34" fill="none" stroke="currentColor" stroke-width="3.6"/></g><g transform="translate(137 0)" clip-path="url(#W1c3)"><path d="M38.6 20A18.6 18.6 0 1 1 1.4 20A18.6 18.6 0 1 1 38.6 20" fill="none" stroke="currentColor" stroke-width="3.6"/></g><g transform="translate(192 0)" clip-path="url(#W1c4)"><path d="M2 44V2H17A10 10 0 0 1 17 22H2M15 22L31 44" fill="none" stroke="currentColor" stroke-width="3.6"/></g><g transform="translate(236 0)" clip-path="url(#W1c5)"><path d="M-1 44L18 2L37 44M7.5 29H28.5" fill="none" stroke="currentColor" stroke-width="3.6"/></g></symbol></svg>
-<a class="skip" href="#texto">Skip to the text</a>
-<header class="doc-top">
-  <a class="brand" href="suite-en.html" aria-label="Yuzora Suite, home page">
-    <img src="img/suite.svg" alt="" width="36" height="36">
-    <svg class="word" aria-hidden="true"><use href="#yz-word"/></svg>
-  </a>
-  <nav aria-label="Sections">
-    <a href="suite-en.html" class="hide-s">Home page</a>
-    <a href="suite.html" hreflang="es" lang="es">Español</a>
-    <a href="mailto:yuzoramail@gmail.com" class="hide-s">Contact</a>
-    
-  </nav>
-</header>
-<main>
-  <div class="doc-head">
-    <h1>Yuzora Suite</h1>
-    <p class="meta">A Windows program: documents, spreadsheets and agenda, on your own PC.</p>
-  </div>
-  <div class="doc-body">
-    <nav class="toc" aria-labelledby="t-indice">
-      <h2 id="t-indice">On this page</h2>
-      <ol>
-        <li><a href="#resumen">In brief</a></li>
-        <li><a href="#apartado-1">1. What it is</a></li>
-        <li><a href="#apartado-2">2. What it does with Google Calendar</a></li>
-        <li><a href="#apartado-3">3. Privacy</a></li>
-        <li><a href="#apartado-4">4. Contact</a></li>
-      </ol>
-    </nav>
-    <article class="policy" id="texto" tabindex="-1">
-<div class="summary">
-<h2 id="resumen">In brief</h2>
-<p>Yuzora Suite brings together in one window what you do every day: write a document, work on a spreadsheet and check your agenda. Everything is stored on your PC. No account, no ads and no telemetry.</p>
+<a class="skip" href="#contenido">Skip to the content</a>
+<header class="top"><div class="wrap">
+<div class="row">
+<a class="brand" href="index-en.html" aria-label="Yuzora"><svg class="word" aria-hidden="true"><use href="#yz-word"/></svg></a>
+<div class="right"><a class="hide-s" href="mailto:yuzoramail@gmail.com">Contact</a><span class="lang"><a href="suite.html" hreflang="es" lang="es" title="Español">ES</a> · <b aria-current="true">EN</b></span></div>
 </div>
-<h2 id="apartado-1">1. What it is</h2>
-<ul>
-<li>Documents: opens and saves Word (.docx) and OpenDocument (.odt), with comments, tracked changes, a spell checker in Spanish, English and Catalan, templates, printing and PDF.</li>
-<li>Spreadsheets: opens and saves Excel (.xlsx) with formulas and formatting; sorts, filters, searches and creates charts; opens and exports CSV.</li>
-<li>Agenda: calendar and tasks with Windows reminders, .ics files and automatic backups.</li>
-</ul>
-<p>It is downloaded from Microsoft Store. It is a personal-use program by a single developer.</p>
-<h2 id="apartado-2">2. What it does with Google Calendar</h2>
-<p>The connection to Google Calendar is optional and you switch it on yourself, in Settings. Yuzora Suite asks for three permissions: your email address (to show which account is connected), the list of your calendars (so you can choose which ones to sync) and viewing and editing events (to bring the events of those calendars into your agenda and to upload to Google the changes you make to them). Google data is used only for that: it is stored encrypted on your PC and sent to nobody. You can disconnect at any time from Settings, or withdraw the permission from your Google account.</p>
-<h2 id="apartado-3">3. Privacy</h2>
-<p>Yuzora Suite has no servers and no accounts of its own. Read the full privacy policy: <a href="https://albertalvarez291-tech.github.io/yuzora-mail/privacy-suite.html">https://albertalvarez291-tech.github.io/yuzora-mail/privacy-suite.html</a></p>
-<h2 id="apartado-4">4. Contact</h2>
-<p>Albert Álvarez, <a href="mailto:yuzoramail@gmail.com">yuzoramail@gmail.com</a></p>
-    </article>
-  </div>
+<nav class="tabs" aria-label="Programs">
+<a class="tab" href="index-en.html">Overview</a>
+<a class="tab" href="en.html"><img src="img/marca.svg" alt="" width="20" height="20"><span><span class="yz">Yuzora </span>Mail</span></a>
+<a class="tab" href="suite-en.html" aria-current="page"><img src="img/suite.svg" alt="" width="20" height="20"><span><span class="yz">Yuzora </span>Suite</span></a>
+<a class="tab" href="read-en.html"><img src="img/read.svg" alt="" width="20" height="20"><span><span class="yz">Yuzora </span>Read</span></a>
+</nav>
+</div></header>
+<main id="contenido">
+<div class="sky"><section class="wrap phead" aria-labelledby="t-app">
+<img src="img/suite.svg" alt="" width="44" height="44">
+<h1 id="t-app">Yuzora Suite</h1>
+<p class="lead">What you do every day, in one window: write a document, work on a spreadsheet and check your agenda.</p>
+<div class="act"><a class="btn" href="https://apps.microsoft.com/detail/9NQZ0ZKC664D">Get it from Microsoft Store</a></div>
+</section></div>
+<div class="wrap">
+<div class="big"><picture class="shot">
+<source media="(prefers-color-scheme: dark)" srcset="img/suite-documento-oscuro.webp">
+<img src="img/suite-documento-claro.webp" width="1280" height="860" fetchpriority="high" alt="The Yuzora Suite window with a text document open (sample data).">
+</picture></div>
+<section class="cols" id="funciones">
+<div><h2>Documents</h2><ul class="list"><li>Word (.docx) and OpenDocument (.odt)</li><li>Comments and tracked changes</li><li>Spell checker in Spanish, English and Catalan</li></ul></div>
+<div><h2>Spreadsheets</h2><ul class="list"><li>Excel (.xlsx) with formulas and formatting</li><li>Sort, filter and create charts</li><li>Opens and exports CSV</li></ul></div>
+<div><h2>Agenda</h2><ul class="list"><li>Calendar and tasks with Windows reminders</li><li>.ics files and automatic backups</li><li>Optional Google Calendar, currently in testing</li></ul></div>
+</section>
+<section class="band" id="privacidad" aria-labelledby="t-priv">
+<h2 id="t-priv">Privacy</h2>
+<div><p>No account, no ads and no telemetry. Everything is stored on your PC; the connection to Google Calendar is optional and you switch it on yourself.</p><a class="more" href="privacy-suite.html">Read the privacy policy →</a></div>
+</section>
+<section class="band" id="google" aria-labelledby="t-google">
+<h2 id="t-google">What it does with Google Calendar</h2>
+<div>
+<p>The connection to Google Calendar is optional and you switch it on yourself, in Settings. Yuzora Suite asks for three permissions: your email address (to show which account is connected), the list of your calendars (so you can choose which ones to sync) and viewing and editing events (to bring the events of those calendars into your agenda and to upload to Google the changes you make to them). Google data is used only for that: it is stored encrypted on your PC and sent to nobody but Google. You can disconnect at any time from Settings, or withdraw the permission from your Google account.</p>
+<p>Notice: Google Calendar sync is currently in testing. It only works with Google accounts that the developer has authorised as testers, and the permission must be renewed every 7 days. The rest of the program works without Google.</p>
+<p lang="en">Yuzora Suite's use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.</p>
+</div>
+</section>
+<section class="end" id="descargar" aria-labelledby="t-fin">
+<h2 id="t-fin">Yuzora Suite</h2>
+<div class="act"><a class="btn" href="https://apps.microsoft.com/detail/9NQZ0ZKC664D">Get it from Microsoft Store</a></div>
+</section>
+</div>
 </main>
-<footer class="doc-foot">
-  <p>Yuzora Suite · Albert Álvarez · <a href="mailto:yuzoramail@gmail.com">yuzoramail@gmail.com</a></p>
-  <p><a href="privacy-suite.html">Privacy policy</a></p>
+<footer class="wrap foot">
+<p>Yuzora · Albert Álvarez · <a href="mailto:yuzoramail@gmail.com">yuzoramail@gmail.com</a></p>
+<p>Privacy: <a href="privacy.html">Yuzora Mail policy</a> · <a href="privacy-suite.html">Yuzora Suite policy</a> · <a href="privacy-read.html">Yuzora Read policy</a></p>
+<p>Gmail and Google are trademarks of Google LLC. Windows and Microsoft Store are trademarks of Microsoft. Yuzora is not affiliated with or endorsed by Google or Microsoft.</p>
 </footer>
 </body>
 </html>

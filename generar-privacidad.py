@@ -1,4 +1,4 @@
-# Genera privacidad.html y privacy.html a partir de los textos oficiales (docs/legal del proyecto de la app),
+# Genera las políticas de privacidad (Mail, Suite y Read) a partir de los textos oficiales (docs/legal de cada app),
 # para que la web y el texto nunca se separen. No cambia ni una palabra: solo da formato (apartados, listas, enlaces).
 # Uso: python generar-privacidad.py
 import html, re, pathlib
@@ -25,7 +25,7 @@ LANGS = [
          contact='Contact', download='Download', onpage='On this page', back='Back to the home page'),
 ]
 
-# Yuzora Suite: la política y la página principal (mismo formato; Google las pide en el mismo dominio).
+# Yuzora Suite: solo la política. suite.html y suite-en.html son las pestañas, escritas a mano: el generador no las toca.
 LANGS += [
     dict(**STE, src='POLITICA-PRIVACIDAD-SUITE-ES.txt', out='privacidad-suite.html', lang='es', locale='es_ES', home='suite.html',
          other='privacy-suite.html', other_lang='en', other_name='English',
@@ -39,21 +39,9 @@ LANGS += [
          desc='Privacy policy of Yuzora Suite, the Windows program with documents, spreadsheets and agenda: what it keeps on your PC and what it does with Google Calendar if you connect it.',
          skip='Skip to the text', brand='Yuzora Suite, home page', sections='Sections', main='Home page',
          contact='Contact', download='Download', onpage='On this page', back='Back to the home page'),
-    dict(**STE, src='PAGINA-SUITE-ES.txt', out='suite.html', lang='es', locale='es_ES', home='suite.html',
-         other='suite-en.html', other_lang='en', other_name='English',
-         title='Programa para Windows', h1='Yuzora Suite',
-         desc='Yuzora Suite: documentos, hojas de cálculo y agenda en una sola ventana, en tu equipo. Sin cuenta, sin anuncios y sin telemetría. Sincronización opcional con Google Calendar.',
-         skip='Saltar al texto', brand='Yuzora Suite, página principal', sections='Secciones', main='Página principal',
-         contact='Contacto', download='Descargar', onpage='En esta página', back='Política de privacidad', back_href='privacidad-suite.html'),
-    dict(**STE, src='PAGE-SUITE-EN.txt', out='suite-en.html', lang='en', locale='en_US', home='suite-en.html',
-         other='suite.html', other_lang='es', other_name='Español',
-         title='A Windows program', h1='Yuzora Suite',
-         desc='Yuzora Suite: documents, spreadsheets and agenda in one window, on your own PC. No account, no ads and no telemetry. Optional Google Calendar sync.',
-         skip='Skip to the text', brand='Yuzora Suite, home page', sections='Sections', main='Home page',
-         contact='Contact', download='Download', onpage='On this page', back='Privacy policy', back_href='privacy-suite.html'),
 ]
 
-# Yuzora Read: solo la política (read.html y read-en.html se escriben a mano).
+# Yuzora Read: solo la política.
 RD = dict(name='Yuzora Read', legal=READ, logo='img/read.svg', logo_size='width="36" height="36"', og='img/og-yuzora-mail.jpg', store=None)
 LANGS += [
     dict(**RD, src='POLITICA-PRIVACIDAD-READ-ES.txt', out='privacidad-read.html', lang='es', locale='es_ES', home='read.html',
@@ -179,7 +167,7 @@ def generate(L):
 </main>
 <footer class="doc-foot">
   <p>{L['name']} · Albert Álvarez · <a href="mailto:yuzoramail@gmail.com">yuzoramail@gmail.com</a></p>
-  <p><a href="{L.get('back_href', L['home'])}">{L['back']}</a></p>
+  <p><a href="{L['home']}">{L['back']}</a></p>
 </footer>
 </body>
 </html>
@@ -197,3 +185,12 @@ def generate(L):
 
 for L in LANGS:
     generate(L)
+
+# Las pestañas de Suite llevan a mano textos del oficial (calendario, aviso y «Limited Use»): avisa si dejan de coincidir.
+for src, tab in (('PAGINA-SUITE-ES.txt', 'suite.html'), ('PAGE-SUITE-EN.txt', 'suite-en.html')):
+    lines = (SUITE / src).read_text(encoding='utf-8').splitlines()
+    start = next(i for i, l in enumerate(lines) if l.startswith('2. ')) + 1
+    shown = (HERE / tab).read_text(encoding='utf-8')
+    for l in lines[start:lines.index('', start)]:
+        assert html.escape(l.strip(), quote=False) in shown, f'{tab} ya no coincide con {src}: {l[:60]}'
+    print('ok', tab, 'coincide con', src)
