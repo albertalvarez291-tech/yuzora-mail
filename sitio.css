@@ -82,6 +82,9 @@ a.btn:hover { background: var(--accent-hover); }
 .big { max-width: 920px; margin-inline: auto; }
 .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding-block: 72px; }
 .cols h2 { font-size: 20px; padding-top: 18px; border-top: 2px solid var(--accent); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding-bottom: 72px; }
+.pair figure { margin: 0; }
+.pair figcaption { margin-top: 10px; font-size: 13px; text-align: center; color: var(--ink-2); }
 .band { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px 64px; padding-block: 56px; border-top: 1px solid var(--line); }
 .band h2 { font-size: 26px; line-height: 1.2; }
 .band p { color: var(--ink-2); }
@@ -96,7 +99,7 @@ a.btn:hover { background: var(--accent-hover); }
 .foot a { display: inline-block; padding-block: 3px; }
 
 @media (max-width: 860px) {
-  .item, .band, .cols { grid-template-columns: 1fr; }
+  .item, .band, .cols, .pair { grid-template-columns: 1fr; }
   .item { gap: 28px; padding-block: 48px; }
   .item:nth-of-type(even) > .txt { order: 0; }
   .cols { gap: 36px; padding-block: 56px; }
